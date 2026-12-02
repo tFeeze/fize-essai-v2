@@ -577,9 +577,9 @@ nav a:hover { transform: translateX(8px); }
 
 
 /* ═══ Transition vers un projet : le logo chrome se transforme (src/_transition.js) ═══ */
-/* projet précédent / suivant : carrés noirs (src/_transition.js) */
+/* projet précédent / suivant : carrés couleur du fond (src/_transition.js) */
 canvas.carres, .carres-plein { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 400; pointer-events: none; }
-.carres-plein { background: var(--ink); }
+.carres-plein { background: var(--bg); }
 html.carres-in #loading { display: none; }
 .warp { position: fixed; inset: 0; z-index: 200; pointer-events: none; perspective: 1400px; overflow: hidden; }
 .warp img { position: absolute; left: 0; top: 0; height: auto; will-change: transform; backface-visibility: visible; }
