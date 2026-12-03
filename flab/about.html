@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>About — Fize</title>
-<link rel="stylesheet" href="site.css?v=6e101efd">
+<link rel="stylesheet" href="site.css?v=e6e0db29">
   <meta name="robots" content="noindex, nofollow">
   <meta name="description" content="Un atelier d&#x27;impression 3D à Paris 18e pour le spectacle, le cinéma, l&#x27;événementiel et les agences : conception, impression et finition.">
   <link rel="canonical" href="https://fizelab.com/about.html">
@@ -116,7 +116,6 @@
       <div class="about-reseaux"><span class="label">Suivre l'atelier</span><div class="reseaux"><a class="reseau" href="https://www.instagram.com/3dprint_by_fize/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg><span>Instagram</span><em>@3dprint_by_fize</em></a><a class="reseau" href="https://www.tiktok.com/@3dprint.by.fize" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h3c.3 2.2 1.7 3.6 4 3.8v3.1c-1.6 0-3-.5-4-1.2V15a6 6 0 1 1-6-6v3.2A2.8 2.8 0 1 0 14 15V3z" fill="currentColor"/></svg><span>TikTok</span><em>@3dprint.by.fize</em></a><span class="reseau sans-lien"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><rect x="7" y="10" width="2.4" height="7" fill="currentColor"/><circle cx="8.2" cy="7.4" r="1.4" fill="currentColor"/><path d="M11.5 10h2.3v1.1c.5-.8 1.4-1.3 2.5-1.3 1.9 0 2.7 1.2 2.7 3.2v4h-2.4v-3.6c0-1-.4-1.6-1.2-1.6s-1.5.6-1.5 1.7V17h-2.4z" fill="currentColor"/></svg><span>LinkedIn</span></span></div></div>
     </section>
   </main>
-  <canvas class="vignette" aria-hidden="true"></canvas>
   <footer class="site-foot">
     <a href="mentions-legales.html">Mentions légales</a>
     <a href="confidentialite.html">Confidentialité</a>
@@ -150,22 +149,9 @@
 })();
 </script>
 <script>
-// About : à l'arrivée, des carreaux noirs (la trame de 32 px du fond) viennent « vignetter » la page depuis les bords,
-// en laissant un trou blanc autour du texte et du logo — le damier noir de la fin du Reel teaser (Tom, 03/12).
+// About : le logo se pose dans sa place, sous le texte centré (ordinateur)
 (function () {
-  const cv = document.querySelector('canvas.vignette'), sec = document.querySelector('.about-centre');
-  if (!cv || !sec) return;
-  const g = cv.getContext('2d'), CASE = 32, place = sec.querySelector('.logo-place'), stage = document.getElementById('stage');
-  // bruit doux (le même que le damier du site et du Reel)
-  const h = (i, j) => { const v = Math.sin(i * 127.1 + j * 311.7) * 43758.5453; return v - Math.floor(v); };
-  const bruit = (x, y) => { const X = Math.floor(x), Y = Math.floor(y), fx = x - X, fy = y - Y, u = fx * fx * (3 - 2 * fx), v = fy * fy * (3 - 2 * fy);
-    return (h(X, Y) * (1 - u) + h(X + 1, Y) * u) * (1 - v) + (h(X, Y + 1) * (1 - u) + h(X + 1, Y + 1) * u) * v; };
-  const fbm = (x, y) => bruit(x, y) * .6 + bruit(x * 2.1, y * 2.1) * .28 + bruit(x * 4.3, y * 4.3) * .12;
-  let tuiles = [], W = 0, H = 0, t0 = 0;
-  const graine = Math.random() * 100;
-  const alea = (i, j) => h(i + graine, j - graine);
-
-  // le logo se pose dans sa place, sous le texte (ordinateur)
+  const sec = document.querySelector('.about-centre'), place = sec && sec.querySelector('.logo-place'), stage = document.getElementById('stage');
   function poseLogo() {
     if (!stage || !place || !place.offsetWidth) return;
     const S = Math.round(place.offsetWidth / 0.8);                       // logo = 0,8 × le cadre (LOGO_CONFIG.frame)
@@ -173,95 +159,8 @@
       left: Math.round(sec.offsetLeft + place.offsetLeft + place.offsetWidth / 2 - S / 2) + 'px',
       top: Math.round(sec.offsetTop + place.offsetTop + place.offsetHeight / 2 - S / 2) + 'px' });
   }
-  function calcule() {
-    poseLogo();
-    W = document.documentElement.clientWidth; H = sec.offsetTop + sec.offsetHeight;
-    const d = Math.min(devicePixelRatio || 1, 2);
-    cv.width = W * d; cv.height = H * d; cv.style.width = W + 'px'; cv.style.height = H + 'px'; g.setTransform(d, 0, 0, d, 0, 0);
-    // la boîte du contenu (positions de mise en page : les entrées animées ne la faussent pas)
-    let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
-    for (const el of sec.children) {
-      if (!el.offsetHeight) continue;
-      const l = sec.offsetLeft + el.offsetLeft, t = sec.offsetTop + el.offsetTop;
-      let w = el.offsetWidth;
-      if (el.matches('h1, p, .cols')) {                                   // largeur réelle du texte, pas celle du bloc
-        const r = document.createRange(); r.selectNodeContents(el); const rr = r.getBoundingClientRect(); w = Math.min(w, rr.width);
-      }
-      const cx = l + el.offsetWidth / 2;
-      x0 = Math.min(x0, cx - w / 2); x1 = Math.max(x1, cx + w / 2); y0 = Math.min(y0, t); y1 = Math.max(y1, t + el.offsetHeight);
-    }
-    const mob = W <= 800, marge = mob ? 6 : 26, pad = mob ? 10 : 64;
-    const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, rx = (x1 - x0) / 2 + pad, ry = (y1 - y0) / 2 + pad;
-    const nx = Math.ceil(W / CASE), ny = Math.ceil(H / CASE);
-    tuiles = [];
-    let emax = 0;
-    for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
-      const X = i * CASE, Y = j * CASE, mx = X + CASE / 2, my = Y + CASE / 2;
-      // jamais sur le texte
-      if (X < x1 + marge && X + CASE > x0 - marge && Y < y1 + marge && Y + CASE > y0 - marge) continue;
-      const dx = Math.abs(mx - cx) / rx, dy = Math.abs(my - cy) / ry;
-      const e = Math.pow(dx ** 4 + dy ** 4, .25) + (fbm(i * .3 + graine, j * .3) - .5) * (mob ? .45 : .32);
-      if (e < 1) continue;                                               // le trou
-      if (e < 1.14 && alea(i, j) > (e - 1) / .14 + .15) continue;        // bord du trou : carreaux épars, comme le damier
-      tuiles.push({ X, Y, e, epars: e < 1.14, n: fbm(i * .18 - graine, j * .18 + 7.3), r: alea(j, i), ph: e * 2.4 + fbm(i * .2, j * .2 + graine) * 2.5 }); emax = Math.max(emax, e);
-    }
-    // lisière (un voisin manque, comme sur l'accueil) : ces carreaux respireront lentement en opacité
-    const pris = new Set(tuiles.map(t => t.X / CASE + ',' + t.Y / CASE));
-    for (const t of tuiles) { const i = t.X / CASE, j = t.Y / CASE;
-      t.lisiere = [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([a, b]) => { const u = i + a, v = j + b; return u >= 0 && v >= 0 && u < nx && v < ny && !pris.has(u + ',' + v); });
-      t.vit = .2 + Math.random() * .3; t.ph = Math.random() * 6.28; t.duree = 300 + Math.random() * 260; }
-    // des bords de l'écran vers le trou, en coulées
-    for (const t of tuiles) t.d = (Math.max(0, emax - t.e) / Math.max(.01, emax - 1)) * 1000 + t.n * 520 + t.r * 70;
-  }
-  const encre = () => {                                                  // noir sur fond clair ; clair sur fond sombre
-    const bg = getComputedStyle(document.body).backgroundColor.match(/\d+/g) || [255, 255, 255];
-    return (+bg[0] + +bg[1] + +bg[2]) / 3 < 128 ? getComputedStyle(document.body).color : '#000';
-  };
-  // même animation que les photos des modèles 3D de l'accueil (logo3d.js, grilleDessine) : chaque carreau naît rond,
-  // grandit en rebondissant et finit carré ; la lisière respire ensuite lentement en opacité (12 à 30 s), chaque
-  // carreau à son rythme. Entre les carreaux, les joints de la trame, presque noirs (Tom, 03/12)
-  const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const rebond = t => { const c = 1.9; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); };   // ease-out-back
-  let visible = true, boucle = false;
-  function dessine(now) {
-    const ink = encre(), ts = now / 1000;
-    g.clearRect(0, 0, W, H); g.fillStyle = ink;
-    for (const c of tuiles) {
-      const t = t0 ? Math.min(1, Math.max(0, (now - t0 - c.d) / c.duree)) : 1;
-      if (t <= 0) continue;
-      const resp = (c.lisiere || c.epars) && !calme ? .3 + .7 * (.5 + .5 * Math.sin(ts * c.vit + c.ph)) : 1;
-      if (!c.lisiere && !c.epars) { g.globalAlpha = Math.min(1, t * 1.6) * .93; g.fillRect(c.X, c.Y, CASE, CASE); }   // le joint
-      g.globalAlpha = Math.min(1, t * 1.6) * resp;
-      const k = Math.max(0, rebond(t)), full = CASE - 1, w = full * (.15 + .85 * k), o = (full - w) / 2;
-      g.beginPath(); g.roundRect(c.X + 1 + o, c.Y + 1 + o, w, w, (w / 2) * Math.pow(1 - t, 1.5)); g.fill();   // naît rond, finit carré
-    }
-    g.globalAlpha = 1;
-  }
-  function tourne(now) {
-    if (!visible || document.hidden || calme) { boucle = false; return; }
-    dessine(now); requestAnimationFrame(tourne);
-  }
-  const relance = () => { if (!boucle && visible && !document.hidden && !calme && lance) { boucle = true; requestAnimationFrame(tourne); } };
-  new IntersectionObserver(es => { visible = es[0].isIntersecting; relance(); }).observe(cv);
-  document.addEventListener('visibilitychange', relance);
-  let lance = false;
-  function lancer() {
-    if (lance) return; lance = true;
-    const go = () => { calcule();
-      if (calme) { dessine(performance.now()); return; }
-      t0 = performance.now(); relance(); };
-    (document.fonts ? document.fonts.ready : Promise.resolve()).then(go, go);
-  }
-  poseLogo();
-  // départ quand l'écran de chargement s'en va (comme l'entrée du texte)
-  const ld = document.getElementById('loading');
-  if (!ld || getComputedStyle(ld).display === 'none' || /done/.test(ld.className)) lancer();
-  else {
-    const mo = new MutationObserver(() => { if (!ld.isConnected || /done/.test(ld.className)) { mo.disconnect(); lancer(); } });
-    mo.observe(ld, { attributes: true, attributeFilter: ['class'] }); mo.observe(document.body, { childList: true });
-    setTimeout(lancer, 9500);
-  }
-  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (!lance) { poseLogo(); return; } calcule(); dessine(performance.now()); }, 120); });
+  poseLogo(); if (document.fonts) document.fonts.ready.then(poseLogo);
+  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(poseLogo, 120); });
 })();
 </script>
 
