@@ -1,350 +1,93 @@
-<!doctype html>
-<html lang="fr">
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
 <head>
-<script>
-// Fize LAB — édition 1999 : posé en tout début d'en-tête, avant le moteur 3D.
-// 1) le logo 3D se calcule en basse définition (affiché en gros pixels par retro.css) ;
-// 2) accueil, première visite de la session : on prépare l'intro (la page reste cachée dessous).
-(() => {
-  try { const k = innerWidth < 800 ? 0.5 : 0.3; Object.defineProperty(window, 'devicePixelRatio', { get: () => k, configurable: true }); } catch (e) {}
-  try {
-    const p = location.pathname.split('/').pop();
-    if ((p === '' || p === 'index.html') && !location.hash && !sessionStorage.getItem('fize99-intro')
-        && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('retro-boot');
-  } catch (e) {}
-})();
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=800">
+<meta name="robots" content="noindex, nofollow">
+<meta name="author" content="Fize LAB">
+<meta name="keywords" content="impression 3D, accessoires, decors, props, objets de marque, prototypes, Paris, 18e">
+<title>FIZE LAB - Questions frequentes (FAQ)</title>
+<style type="text/css">
+<!--
+@font-face { font-family: "VG5000"; src: url("fonts/VG5000-Regular_web.woff2") format("woff2"), url("fonts/VG5000-Regular_web.woff") format("woff"); }
+.vg { font-family: "VG5000", "Courier New", Courier, monospace; }
+.blink { animation: clignote 1s steps(1) infinite; }
+@keyframes clignote { 50% { visibility: hidden; } }
+h1 { margin: 4px 0 6px 0; }
+h3 { font-family: "VG5000", "Courier New", monospace; font-weight: normal; font-size: 15px; margin: 18px 0 6px 0; }
+-->
+</style>
+<script language="JavaScript" type="text/javascript">
+<!--
+// survol des boutons du menu (images préchargées)
+var noms = new Array("work", "about", "contact", "faq");
+if (document.images) {
+  for (var i = 0; i < noms.length; i++) { var p = new Image(); p.src = "images/bouton-" + noms[i] + "-survol.gif"; }
+}
+function survol(n, s) {
+  if (document.images) document.images[n].src = "images/bouton-" + n + (s ? "-survol" : "") + ".gif";
+  window.status = s ? n.toUpperCase() : ""; return true;
+}
+//-->
 </script>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FAQ — Fize</title>
-<link rel="stylesheet" href="site.css?v=392e3a13">
-  <meta name="robots" content="noindex, nofollow">
-  <meta name="description" content="Questions fréquentes : commande, délais, taille maximum, précision, matériaux, finitions, limites, paiement et livraison.">
-  <link rel="canonical" href="https://fizelab.com/faq.html">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Fize LAB">
-  <meta property="og:title" content="FAQ — Fize LAB">
-  <meta property="og:description" content="Questions fréquentes : commande, délais, taille maximum, précision, matériaux, finitions, limites, paiement et livraison.">
-  <meta property="og:url" content="https://fizelab.com/faq.html">
-  <meta property="og:image" content="https://fizelab.com/img/justice-cover.jpg">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta property="og:locale" content="fr_FR">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Comment se passe une commande ?", "acceptedAnswer": {"@type": "Answer", "text": "Vous décrivez votre projet, nous étudions sa fabrication et vous envoyons un devis : la pièce, sa matière, sa finition, ce qui est inclus, le prix et le délai. Vous répondez « bon pour accord », la fabrication démarre, puis la pièce est retirée à l'atelier ou livrée."}}, {"@type": "Question", "name": "Que dois-je envoyer pour avoir un devis ?", "acceptedAnswer": {"@type": "Answer", "text": "Le fichier 3D si vous l'avez (STL, OBJ, STEP, 3MF), sinon un croquis, une photo, une référence ou une pièce déjà existante, même cassée. Vous pouvez glisser vos fichiers dans le formulaire de contact."}}, {"@type": "Question", "name": "Je n'ai pas de fichier 3D, c'est possible ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui, c'est même le cœur du travail : on conçoit la pièce à partir d'un croquis, d'une photo ou d'un objet de référence."}}, {"@type": "Question", "name": "Pouvez-vous reproduire une pièce existante ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui : une pièce cassée, perdue ou introuvable peut être remodélisée à partir de l'original, de photos et de mesures, puis imprimée dans un matériau adapté à son usage. La copie d'un objet protégé (design, marque) demande l'accord de son titulaire."}}, {"@type": "Question", "name": "Quels sont les délais ?", "acceptedAnswer": {"@type": "Answer", "text": "Le délai exact figure sur le devis. Il court à partir de la réception du fichier validé et de l'acompte, pas de la date de la demande. Une urgence est possible selon la disponibilité de l'atelier."}}, {"@type": "Question", "name": "Travaillez-vous avec les particuliers ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui, tout à fait. L'atelier accompagne aussi bien les particuliers que les professionnels, que ce soit pour une pièce unique ou une série. L'atelier intervient notamment pour la réparation et le remplacement de pièces cassées, introuvables dans le commerce ou obsolètes (électroménager, fixations, outillage, auto/moto), la réalisation de projets personnels et créatifs (objets sur mesure, figurines, décors, maquettes ou accessoires de cosplay), ainsi que le prototypage d'idées ou d'inventions personnelles. Que vous ayez déjà un fichier 3D prêt à l'emploi (STL, STEP, OBJ) ou simplement un croquis, des dimensions ou la pièce d'origine usée à reproduire, un devis personnalisé est établi avant chaque fabrication."}}, {"@type": "Question", "name": "Avec quelles machines ?", "acceptedAnswer": {"@type": "Answer", "text": "Notre parc machines contient des imprimantes FDM et SLA."}}, {"@type": "Question", "name": "Quelle taille maximum ?", "acceptedAnswer": {"@type": "Answer", "text": "Pas de limites ! Les pièces peuvent être découpées en éléments imprimés séparément, puis assemblés et finis pour que les joints disparaissent."}}, {"@type": "Question", "name": "Quelle précision ?", "acceptedAnswer": {"@type": "Answer", "text": "En filament, ± 0,3 mm (ou ± 0,5 % sur les grandes cotes), avec un détail minimum de 0,8 mm. En résine, ± 0,15 mm (ou ± 0,3 %), avec un détail minimum de 0,3 mm. Pour une cote critique, on imprime d'abord un échantillon, on le mesure, puis on corrige le fichier."}}, {"@type": "Question", "name": "Quels matériaux ?", "acceptedAnswer": {"@type": "Answer", "text": "En filament : PLA, PETG, ABS, ASA, TPU, nylon, polycarbonate, et des filaments chargés en fibre de carbone. En résine : standard, transparente, renforcée et flexible. Le matériau est choisi selon l'usage de la pièce : lumière, chaleur, extérieur, manipulation."}}, {"@type": "Question", "name": "Quelles finitions proposez-vous ?", "acceptedAnswer": {"@type": "Answer", "text": "Du brut d'impression au fini de type injection : ponçage, lissage au mastic et à l'apprêt (plus aucune strie visible), peinture, patine, vernis, et polissage pour des pièces transparentes."}}, {"@type": "Question", "name": "Une pièce peut-elle passer pour du métal ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui, à l'œil et à la caméra : effet métal, chrome, patine, poids ajouté. En revanche, l'atelier n'imprime pas directement en métal ; une pièce en métal massif peut être sous-traitée sur demande."}}, {"@type": "Question", "name": "Qu'est-ce que vous ne faites pas ?", "acceptedAnswer": {"@type": "Answer", "text": "Les pièces médicales ou dentaires, les pièces de sécurité soumises à de très fortes charges, et la copie d'un objet protégé sans preuve de droits. Au-delà de plusieurs centaines d'exemplaires, le moulage ou l'injection devient plus intéressant : on vous le dira."}}, {"@type": "Question", "name": "Mes fichiers restent-ils confidentiels ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. Ils servent uniquement à étudier, chiffrer et fabriquer votre pièce. Ils ne sont ni réutilisés ni republiés, et une pièce n'apparaît dans nos réalisations qu'avec votre accord écrit. Voir la politique de confidentialité."}}, {"@type": "Question", "name": "Comment se passe le paiement ?", "acceptedAnswer": {"@type": "Answer", "text": "Un acompte de 50 % est demandé à la commande et le solde à la livraison. Les prix sont nets : TVA non applicable, art. 293 B du CGI. Le détail est dans les conditions générales de vente."}}, {"@type": "Question", "name": "Livrez-vous ?", "acceptedAnswer": {"@type": "Answer", "text": "Les pièces se retirent à l'atelier, 63 bis rue Ramey, 75018 Paris, ou sont livrées selon les modalités et frais indiqués sur le devis."}}]}</script>
-<script>try{if(0)document.documentElement.classList.add('warp-in')}catch(e){}</script>
-<link rel="icon" href="favicon.ico" sizes="48x48">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="retro.css?v=59d707c0">
 </head>
-<!-- FAQ : contenu relu et modifié par Tom dans le doc « FAQ — Fize LAB » (01/10/2026).
-     Réponses d'origine tirées de data/capacites.md, data/materiaux.md, data/parc-machines.md et
-     data/entreprise.md. Aucun prix ni délai chiffré « à valider » : ils sont renvoyés au devis.
-     Questions en <details> : lisibles sans JavaScript, au clavier, et reprises en JSON-LD (FAQPage) au build. -->
-<body class="faq">
-  <a class="skip" href="#contenu">Aller au contenu</a>
-  <nav aria-label="Menu principal">
-    <a href="index.html">Work</a>
-    <a href="about.html">About</a>
-    <a href="contact.html">Contact</a>
-    <a href="faq.html" aria-current="page">FAQ</a>
-  </nav>
-  <div class="top-reseaux"><a href="https://www.instagram.com/3dprint_by_fize/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram @3dprint_by_fize"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg></a><a href="https://www.tiktok.com/@3dprint.by.fize" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok @3dprint.by.fize"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h3c.3 2.2 1.7 3.6 4 3.8v3.1c-1.6 0-3-.5-4-1.2V15a6 6 0 1 1-6-6v3.2A2.8 2.8 0 1 0 14 15V3z" fill="currentColor"/></svg></a></div>
-
-  <main id="contenu">
-    <header class="faq-head">
-      <h1>Questions fréquentes</h1>
-      <p>Ce qu'on nous demande le plus souvent. Une autre question&nbsp;? <a href="contact.html">Écrivez-nous →</a></p>
-    </header>
-
-    <section class="faq-group">
-      <h2 class="label">La commande</h2>
-      <details>
-        <summary>Comment se passe une commande&nbsp;?</summary>
-        <div class="a"><p>Vous décrivez votre projet, nous étudions sa fabrication et vous envoyons un devis : la pièce, sa matière, sa finition, ce qui est inclus, le prix et le délai. Vous répondez « bon pour accord », la fabrication démarre, puis la pièce est retirée à l'atelier ou livrée.</p></div>
-      </details>
-      <details>
-        <summary>Que dois-je envoyer pour avoir un devis&nbsp;?</summary>
-        <div class="a"><p>Le fichier 3D si vous l'avez (STL, OBJ, STEP, 3MF), sinon un croquis, une photo, une référence ou une pièce déjà existante, même cassée. Vous pouvez glisser vos fichiers dans le <a href="contact.html">formulaire de contact</a>.</p></div>
-      </details>
-      <details>
-        <summary>Je n'ai pas de fichier 3D, c'est possible&nbsp;?</summary>
-        <div class="a"><p>Oui, c'est même le cœur du travail : on conçoit la pièce à partir d'un croquis, d'une photo ou d'un objet de référence.</p></div>
-      </details>
-      <details>
-        <summary>Pouvez-vous reproduire une pièce existante&nbsp;?</summary>
-        <div class="a"><p>Oui : une pièce cassée, perdue ou introuvable peut être remodélisée à partir de l'original, de photos et de mesures, puis imprimée dans un matériau adapté à son usage. La copie d'un objet protégé (design, marque) demande l'accord de son titulaire.</p></div>
-      </details>
-      <details>
-        <summary>Quels sont les délais&nbsp;?</summary>
-        <div class="a"><p>Le délai exact figure sur le devis. Il court à partir de la réception du fichier validé et de l'acompte, pas de la date de la demande. Une urgence est possible selon la disponibilité de l'atelier.</p></div>
-      </details>
-      <details>
-        <summary>Travaillez-vous avec les particuliers&nbsp;?</summary>
-        <div class="a"><p>Oui, tout à fait. L'atelier accompagne aussi bien les particuliers que les professionnels, que ce soit pour une pièce unique ou une série.</p>
-          <p>L'atelier intervient notamment pour la réparation et le remplacement de pièces cassées, introuvables dans le commerce ou obsolètes (électroménager, fixations, outillage, auto/moto), la réalisation de projets personnels et créatifs (objets sur mesure, figurines, décors, maquettes ou accessoires de cosplay), ainsi que le prototypage d'idées ou d'inventions personnelles.</p>
-          <p>Que vous ayez déjà un fichier 3D prêt à l'emploi (STL, STEP, OBJ) ou simplement un croquis, des dimensions ou la pièce d'origine usée à reproduire, un devis personnalisé est établi avant chaque fabrication.</p></div>
-      </details>
-    </section>
-
-    <section class="faq-group">
-      <h2 class="label">La fabrication</h2>
-      <details>
-        <summary>Avec quelles machines&nbsp;?</summary>
-        <div class="a"><p>Notre parc machines contient des imprimantes FDM et SLA.</p></div>
-      </details>
-      <details>
-        <summary>Quelle taille maximum&nbsp;?</summary>
-        <div class="a"><p>Pas de limites ! Les pièces peuvent être découpées en éléments imprimés séparément, puis assemblés et finis pour que les joints disparaissent.</p></div>
-      </details>
-      <details>
-        <summary>Quelle précision&nbsp;?</summary>
-        <div class="a"><p>En filament, ± 0,3 mm (ou ± 0,5 % sur les grandes cotes), avec un détail minimum de 0,8 mm. En résine, ± 0,15 mm (ou ± 0,3 %), avec un détail minimum de 0,3 mm. Pour une cote critique, on imprime d'abord un échantillon, on le mesure, puis on corrige le fichier.</p></div>
-      </details>
-      <details>
-        <summary>Quels matériaux&nbsp;?</summary>
-        <div class="a"><p>En filament : PLA, PETG, ABS, ASA, TPU, nylon, polycarbonate, et des filaments chargés en fibre de carbone. En résine : standard, transparente, renforcée et flexible. Le matériau est choisi selon l'usage de la pièce : lumière, chaleur, extérieur, manipulation.</p></div>
-      </details>
-    </section>
-
-    <section class="faq-group">
-      <h2 class="label">Les finitions</h2>
-      <details>
-        <summary>Quelles finitions proposez-vous&nbsp;?</summary>
-        <div class="a"><p>Du brut d'impression au fini de type injection : ponçage, lissage au mastic et à l'apprêt (plus aucune strie visible), peinture, patine, vernis, et polissage pour des pièces transparentes.</p></div>
-      </details>
-      <details>
-        <summary>Une pièce peut-elle passer pour du métal&nbsp;?</summary>
-        <div class="a"><p>Oui, à l'œil et à la caméra : effet métal, chrome, patine, poids ajouté. En revanche, l'atelier n'imprime pas directement en métal ; une pièce en métal massif peut être sous-traitée sur demande.</p></div>
-      </details>
-    </section>
-
-    <section class="faq-group">
-      <h2 class="label">Les limites</h2>
-      <details>
-        <summary>Qu'est-ce que vous ne faites pas&nbsp;?</summary>
-        <div class="a"><p>Les pièces médicales ou dentaires, les pièces de sécurité soumises à de très fortes charges, et la copie d'un objet protégé sans preuve de droits. Au-delà de plusieurs centaines d'exemplaires, le moulage ou l'injection devient plus intéressant : on vous le dira.</p></div>
-      </details>
-      <details>
-        <summary>Mes fichiers restent-ils confidentiels&nbsp;?</summary>
-        <div class="a"><p>Oui. Ils servent uniquement à étudier, chiffrer et fabriquer votre pièce. Ils ne sont ni réutilisés ni republiés, et une pièce n'apparaît dans nos réalisations qu'avec votre accord écrit. Voir la <a href="confidentialite.html">politique de confidentialité</a>.</p></div>
-      </details>
-    </section>
-
-    <section class="faq-group">
-      <h2 class="label">Paiement et livraison</h2>
-      <details>
-        <summary>Comment se passe le paiement&nbsp;?</summary>
-        <div class="a"><p>Un acompte de 50 % est demandé à la commande et le solde à la livraison. Les prix sont nets : TVA non applicable, art. 293 B du CGI. Le détail est dans les <a href="cgv.html">conditions générales de vente</a>.</p></div>
-      </details>
-      <details>
-        <summary>Livrez-vous&nbsp;?</summary>
-        <div class="a"><p>Les pièces se retirent à l'atelier, 63 bis rue Ramey, 75018 Paris, ou sont livrées selon les modalités et frais indiqués sur le devis.</p></div>
-      </details>
-    </section>
-  </main>
-  <div class="home-reseaux legal-reseaux"><span class="label">Suivre l'atelier</span><div class="reseaux"><a class="reseau" href="https://www.instagram.com/3dprint_by_fize/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg><span>Instagram</span><em>@3dprint_by_fize</em></a><a class="reseau" href="https://www.tiktok.com/@3dprint.by.fize" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h3c.3 2.2 1.7 3.6 4 3.8v3.1c-1.6 0-3-.5-4-1.2V15a6 6 0 1 1-6-6v3.2A2.8 2.8 0 1 0 14 15V3z" fill="currentColor"/></svg><span>TikTok</span><em>@3dprint.by.fize</em></a><span class="reseau sans-lien"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><rect x="7" y="10" width="2.4" height="7" fill="currentColor"/><circle cx="8.2" cy="7.4" r="1.4" fill="currentColor"/><path d="M11.5 10h2.3v1.1c.5-.8 1.4-1.3 2.5-1.3 1.9 0 2.7 1.2 2.7 3.2v4h-2.4v-3.6c0-1-.4-1.6-1.2-1.6s-1.5.6-1.5 1.7V17h-2.4z" fill="currentColor"/></svg><span>LinkedIn</span></span></div></div>
-  <footer class="site-foot">
-    <a href="mentions-legales.html">Mentions légales</a>
-    <a href="confidentialite.html">Confidentialité</a>
-    <a href="faq.html">FAQ</a>
-    <a href="cgv.html">CGV</a>
-  </footer>
-<script>
-// ── Transition vers un projet : le logo chrome se transforme ─────────────────────────────
-// Départ (n'importe quelle page) : le logo quitte sa place, pivote en 3D et grandit jusqu'à couvrir
-// l'écran de chrome ; on change de page. Arrivée (page projet) : le chrome recouvre l'écran puis se
-// replie en pivotant jusqu'au médaillon, et la page apparaît derrière.
-// Une image du logo (img/logo-chrome.webp) fait le travail : identique sur ordinateur et téléphone,
-// et indépendante du moteur 3D (qui recharge à chaque page). Injecté en ligne par build.py.
-(() => {
-  const SLUGS = ["buste", "disque-squeezie", "micro", "kit-rose", "garfield", "plaque-logo", "bijoux", "justice", "scooter", "guitare-chicha"];
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const KEY = 'fize-warp';
-  const TRAVERSEE = false;   // animation « on passe à travers l'étoile du logo » retirée (Tom, 23/11) — true pour la rétablir
-  // pivot : le centre de l'étoile (mesuré sur l'image du logo) ; SR = rayon du disque inscrit dans l'étoile
-  const OX = 0.5766, OY = 0.4714, SR = 0.0968, RATIO = 733 / 744;
-
-  // où est le logo à l'écran (centre et largeur) : l'image sur téléphone, sinon le cadre du logo 3D
-  function logoBox() {
-    const flat = document.querySelector('.logo-flat');
-    if (flat && flat.offsetWidth) { const r = flat.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, w: r.width }; }
-    const st = document.getElementById('stage');
-    if (!st) return { x: innerWidth / 2, y: innerHeight / 2, w: 120 };
-    const r = st.getBoundingClientRect(), f = (window.LOGO_CONFIG || {}).frame ?? 0.42;
-    return { x: r.left + r.width / 2, y: r.top + r.height / 2, w: Math.min(f, f * r.width / r.height) * r.height };
-  }
-  function layer() {
-    const wrap = document.createElement('div'); wrap.className = 'warp';
-    const im = new Image(); im.src = 'img/logo-chrome.webp'; im.alt = '';
-    wrap.appendChild(im); document.body.appendChild(wrap);
-    return { wrap, im };
-  }
-  // position : le pivot du logo posé sur (x, y), largeur w, rotation a (degrés)
-  const pose = (w, x, y, a, base) => {
-    const s = w / base;
-    return `translate(${x - OX * base}px, ${y - OY * base * RATIO}px) rotateY(${a}deg) rotateZ(${a / 8}deg) scale(${s})`;
-  };
-  // largeur où le logo, centré sur son étoile, couvre tout l'écran ; puis largeur où l'étoile seule le couvre
-  const coverW = () => Math.max(innerWidth / Math.min(OX, 1 - OX), innerHeight / Math.min(OY, 1 - OY) / RATIO) * 0.52;
-  const throughW = () => Math.hypot(innerWidth, innerHeight) / 2 / SR * 1.15;
-
-  const touch = matchMedia('(pointer: coarse)').matches;
-  // aperçu de la page projet : une page chargée d'avance (au survol), invisible, réutilisée au clic
-  let peekEl = null;
-  function preview(url) {
-    const src = url + (url.includes('?') ? '&' : '?') + 'apercu';
-    if (peekEl && peekEl.dataset.src === src) return peekEl;
-    peekEl?.remove();
-    const peek = document.createElement('iframe');
-    peek.className = 'warp-peek'; peek.setAttribute('aria-hidden', 'true'); peek.tabIndex = -1;
-    peek.dataset.src = src; peek.src = src; peek.style.visibility = 'hidden';   // visible seulement pendant la transition (logo3d.js)
-    peek.onload = () => {
-      try {                                         // dans l'aperçu : ni logo, ni écran de chargement
-        const st = peek.contentDocument.createElement('style');
-        st.textContent = '#stage,#loading,.warp,.warp-peek{display:none!important}';
-        peek.contentDocument.head.appendChild(st);
-      } catch {}
-      peek.classList.add('on');
-    };
-    document.body.appendChild(peek);
-    return (peekEl = peek);
-  }
-  function warpTo(url) {
-    const go = () => { try { sessionStorage.setItem(KEY, '1'); } catch {} location.href = url; };
-    if (!TRAVERSEE || touch || !window.logoWarpOut) return go();   // plus de traversée du logo : on ouvre le projet directement (Tom, 23/11)   // téléphone : on ouvre le projet directement, sans passer par le logo (Tom, 20/11)
-    // la page du projet doit être prête avant de lancer l'animation (la charger pendant figerait le logo) :
-    // ordinateur → préparée au survol ; téléphone → préparée dès que le doigt touche le lien. Si elle
-    // n'est pas encore là, on l'attend un court instant (0,8 s au plus), puis on part quoi qu'il arrive.
-    const ready = () => peekEl && peekEl.dataset.src.startsWith(url) && peekEl.classList.contains('on');
-    if (!peekEl || !peekEl.dataset.src.startsWith(url)) preview(url);
-    const start = () => {
-      if (started) return; started = true;
-      const run3d = window.logoWarpOut();
-      if (!run3d) return go();
-      if (ready()) peekEl.classList.add('go'); else { peekEl?.remove(); peekEl = null; }
-      run3d.then(go); setTimeout(go, 1600);
-    };
-    let started = false;
-    if (ready()) return start();
-    peekEl.addEventListener('load', () => requestAnimationFrame(() => requestAnimationFrame(start)), { once: true });
-    setTimeout(start, 800);
-    return;
-  }
-  function warpImage(url) {
-    const go = () => { try { sessionStorage.setItem(KEY, '1'); } catch {} location.href = url; };
-    const b = logoBox(), { wrap, im } = layer(), base = 400;
-    im.style.width = base + 'px'; im.style.transformOrigin = `${OX * 100}% ${OY * 100}%`;
-    // le pivot part de sa vraie place sur le logo affiché
-    const sx = b.x + (OX - 0.5) * b.w, sy = b.y + (OY - 0.5) * b.w * RATIO;
-    // aberration chromatique : franges rouge / cyan qui s'écartent en approchant
-    im.animate([
-      { filter: 'none' },
-      { filter: 'drop-shadow(0.6px 0 0 rgba(255,0,70,.75)) drop-shadow(-0.6px 0 0 rgba(0,210,255,.75))', offset: 0.7 },
-      { filter: 'drop-shadow(1.2px 0 0 rgba(255,0,70,.8)) drop-shadow(-1.2px 0 0 rgba(0,210,255,.8))' },
-    ], { duration: 820, easing: 'ease-in', fill: 'forwards' });
-    const anim = im.animate([
-      { transform: pose(b.w, sx, sy, 0, base) },
-      { transform: pose(b.w * 1.5, innerWidth / 2, innerHeight / 2, 0, base), offset: 0.45 },
-      { transform: pose(coverW(), innerWidth / 2, innerHeight / 2, 360, base) },
-    ], { duration: 820, easing: 'cubic-bezier(.6,0,.35,1)', fill: 'forwards' });
-    document.documentElement.classList.add('warping');            // la page s'efface sous le chrome
-    anim.onfinish = go;
-    setTimeout(go, 1200);                                           // filet de sécurité
-  }
-  window.warpTo = warpTo;
-
-
-  // ── Entrée des pages (ordinateur et téléphone) : tout arrive l'un après l'autre, de haut en bas ──
-  // (menu, réseaux, titre, puis chaque bloc : question de FAQ, champ de Contact…) — Tom, 20/11.
-  // L'animation part quand l'écran de chargement s'en va (sinon elle se jouerait dessous, sans être vue).
-  {
-    const accueil = document.body.classList.contains('work');
-    const sel = accueil
-      ? 'nav, .top-reseaux, .hero .baseline, .hero .cue'      // accueil : l'ouverture (le logo et les pièces arrivent avec la 3D)
-      : 'nav, .top-reseaux, .p-head, main .faq-head, main .faq-group > *, main .form > *, main > section > *, main > *:not(section):not(.faq-group):not(form):not(script), .site-foot';
-    const els = [...document.querySelectorAll(sel)].filter((el, i, a) => !a.some(o => o !== el && o.contains(el)));
-    const vus = [];
-    for (const el of els) {
-      const r = el.getBoundingClientRect();
-      if (!r.height || getComputedStyle(el).display === 'none') continue;
-      if (r.top > innerHeight * 1.3) continue;                          // plus bas que l'écran : affiché tel quel
-      el.style.setProperty('--i', Math.min(vus.length, 14)); el.classList.add('entree-attente'); vus.push(el);
-    }
-    let parti = false;
-    const go = () => { if (parti) return; parti = true; for (const el of vus) el.classList.replace('entree-attente', 'entree'); };
-    const ld = document.getElementById('loading');
-    if (!ld || getComputedStyle(ld).display === 'none' || /done/.test(ld.className)) go();
-    else {
-      const mo = new MutationObserver(() => { if (!ld.isConnected || /done/.test(ld.className)) { mo.disconnect(); go(); } });
-      mo.observe(ld, { attributes: true, attributeFilter: ['class'] }); mo.observe(document.body, { childList: true });
-      setTimeout(go, 9500);                                              // filet de sécurité
-    }
-  }
-
-  // survol d'un lien de projet : la page est préchargée, l'aperçu dans l'étoile s'affiche aussitôt au clic
-  const pre = new Set();
-  document.addEventListener('pointerover', e => {
-    const a = e.target.closest?.('a[href]'); if (!a) return;
-    const slug = new URL(a.href, location.href).pathname.split('/').pop().replace(/\.html$/, '');
-    if (!SLUGS.includes(slug) || pre.has(slug)) return;
-    pre.add(slug); const l = document.createElement('link'); l.rel = 'prefetch'; l.href = slug + '.html'; document.head.appendChild(l);
-  }, { passive: true });
-  document.addEventListener('pointerdown', e => {
-    if (!TRAVERSEE || e.pointerType === 'mouse' || touch) return;
-    const a = e.target.closest?.('a[href]'); if (!a) return;
-    const u = new URL(a.href, location.href), slug = u.pathname.split('/').pop().replace(/\.html$/, '');
-    if (u.origin === location.origin && SLUGS.includes(slug)) preview(u.href);
-  }, { passive: true });
-  let dwell;
-  document.addEventListener('pointerover', e => {
-    if (!TRAVERSEE || touch || e.pointerType !== 'mouse') return;
-    const a = e.target.closest?.('a[href]'); clearTimeout(dwell); if (!a) return;
-    const u = new URL(a.href, location.href), slug = u.pathname.split('/').pop().replace(/\.html$/, '');
-    if (u.origin !== location.origin || !SLUGS.includes(slug)) return;
-    dwell = setTimeout(() => preview(u.href), 150);   // la page est déjà prête quand on clique
-  }, { passive: true });
-
-  // clics vers une page projet (liste, bande de photos, « projet suivant »…)
-  document.addEventListener('click', e => {
-    if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    const a = e.target.closest('a[href]');
-    if (!a || a.target === '_blank') return;
-    const u = new URL(a.href, location.href);
-    const slug = u.pathname.split('/').pop().replace(/\.html$/, '');
-    if (u.origin !== location.origin || !SLUGS.includes(slug) || u.hash) return;
-    e.preventDefault(); warpTo(u.href);
-  });
-
-  // arrivée sur une page projet après une transition : le chrome se replie jusqu'au médaillon
-  let arrived = false;
-  try { arrived = sessionStorage.getItem(KEY) === '1'; sessionStorage.removeItem(KEY); } catch {}
-  const root = document.documentElement;
-  if (false) {   // ancienne arrivée par image (téléphone), remplacée par le logo 3D   // ordinateur : la page s'affiche directement
-    const { wrap, im } = layer(), base = 400;
-    im.style.width = base + 'px'; im.style.transformOrigin = `${OX * 100}% ${OY * 100}%`;
-    im.style.transform = pose(coverW(), innerWidth / 2, innerHeight / 2, 0, base);
-    root.classList.add('warp-in');
-    let started = false;
-    const start = () => { if (started) return; started = true; requestAnimationFrame(() => {
-      root.classList.remove('warp-cover', 'warp-in');              // la nouvelle page apparaît… dans l'étoile
-      im.animate([
-        { transform: pose(coverW(), innerWidth / 2, innerHeight / 2, 0, base) },
-        { transform: pose(throughW(), innerWidth / 2, innerHeight / 2, 0, base) },
-      ], { duration: 800, easing: 'cubic-bezier(.55,0,.85,.35)', fill: 'forwards' }).onfinish = () => wrap.remove();
-    }); };
-    im.decode().then(start, start);                                 // l'image doit être prête avant de découvrir l'écran
-    setTimeout(start, 900);                                         // jamais bloqué sous le chrome si l'image tarde
-    setTimeout(() => { wrap.remove(); root.classList.remove('warp-in', 'warp-cover'); }, 3500);   // filet de sécurité
-  } else root.classList.remove('warp-in', 'warp-cover');
-  // retour arrière : la page revient du cache telle qu'on l'a quittée (chrome plein écran) → on nettoie
-  addEventListener('pageshow', e => {
-    if (!e.persisted) return;
-    document.querySelectorAll('.warp, .warp-peek').forEach(w => w.remove()); peekEl = null;
-    const st = document.getElementById('stage'); if (st) { st.style.visibility = ''; st.style.transform = ''; }
-    root.classList.remove('warping', 'warp-in', 'warp-cover');
-  });
-})();
+<body bgcolor="#C0C0C0" background="images/fond.gif" text="#000000" link="#0000EE" vlink="#551A8B" alink="#FF0000">
+<center>
+<table width="760" border="0" cellspacing="0" cellpadding="0" bgcolor="#FFFFFF">
+<tr>
+  <td bgcolor="#000000" width="210" align="center" valign="middle"><a href="accueil.html"><img src="images/logo-tournant-petit.gif" width="190" height="101" border="0" alt="Fize LAB"></a></td>
+  <td bgcolor="#000000" align="left" valign="middle">
+    <font class="vg" color="#FFFFFF" size="5">LABORATOIRE CREATIF</font><br>
+    <font face="Arial, Helvetica" color="#C0C0C0" size="2">Impression 3D &middot; Accessoires &amp; d&eacute;cors &middot; Paris 18e</font>
+  </td>
+</tr>
+<tr><td colspan="2" bgcolor="#000080"><font class="vg" color="#FFFF00" size="2"><marquee scrollamount="3" scrolldelay="70">3D PRINT &nbsp;*&nbsp; ELECTRONIC &nbsp;*&nbsp; PAINTING &nbsp;*&nbsp; METAL FINISHING &nbsp;*&nbsp; ELECTROPLATING &nbsp;*&nbsp; 3D PRINT &nbsp;*&nbsp; ELECTRONIC &nbsp;*&nbsp; PAINTING &nbsp;*&nbsp; METAL FINISHING &nbsp;*&nbsp; ELECTROPLATING</marquee></font></td></tr>
+<tr>
+  <td width="160" valign="top" bgcolor="#C0C0C0" align="center">
+    <br>
+<a href="accueil.html" onmouseover="return survol('work', 1)" onmouseout="return survol('work', 0)"><img name="work" src="images/bouton-work.gif" width="140" height="28" border="0" alt="WORK"></a><br>
+<a href="about.html" onmouseover="return survol('about', 1)" onmouseout="return survol('about', 0)"><img name="about" src="images/bouton-about.gif" width="140" height="28" border="0" alt="ABOUT"></a><br>
+<a href="contact.html" onmouseover="return survol('contact', 1)" onmouseout="return survol('contact', 0)"><img name="contact" src="images/bouton-contact.gif" width="140" height="28" border="0" alt="CONTACT"></a><br>
+<img src="images/bouton-faq-enfonce.gif" width="140" height="28" border="0" alt="FAQ">
+    <br><br>
+    <font face="Arial, Helvetica" size="1"><b>SUIVRE L'ATELIER</b><br>
+<a href="https://www.instagram.com/3dprint_by_fize/" target="_blank">Instagram</a><br>
+<a href="https://www.tiktok.com/@3dprint.by.fize" target="_blank">TikTok</a>
+    <br><br>
+    <script language="JavaScript" type="text/javascript">
+<!--
+var j = new Array("dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi");
+var m = new Array("janvier","f&eacute;vrier","mars","avril","mai","juin","juillet","ao&ucirc;t","septembre","octobre","novembre","d&eacute;cembre");
+var d = new Date();
+document.write("Nous sommes le<br>" + j[d.getDay()] + " " + d.getDate() + " " + m[d.getMonth()] + " " + d.getFullYear());
+//-->
 </script>
-<script src="retro.js?v=b1886e77"></script>
+    </font>
+    <br><br>
+  </td>
+  <td valign="top">
+    <table width="100%" border="0" cellspacing="0" cellpadding="16"><tr><td valign="top">
+<a name="haut"></a>
+<h1><font class="vg" size="6">QUESTIONS FREQUENTES</font></h1>
+<p>Ce qu'on nous demande le plus souvent. Une autre question&nbsp;? <a href="contact.html">Écrivez-nous &gt;&gt;</a></p>
+<ul><li><b>La commande</b><ol><li><a href="#q1">Comment se passe une commande&nbsp;?</a></li><li><a href="#q2">Que dois-je envoyer pour avoir un devis&nbsp;?</a></li><li><a href="#q3">Je n'ai pas de fichier 3D, c'est possible&nbsp;?</a></li><li><a href="#q4">Pouvez-vous reproduire une pièce existante&nbsp;?</a></li><li><a href="#q5">Quels sont les délais&nbsp;?</a></li><li><a href="#q6">Travaillez-vous avec les particuliers&nbsp;?</a></li></ol></li><li><b>La fabrication</b><ol><li><a href="#q7">Avec quelles machines&nbsp;?</a></li><li><a href="#q8">Quelle taille maximum&nbsp;?</a></li><li><a href="#q9">Quelle précision&nbsp;?</a></li><li><a href="#q10">Quels matériaux&nbsp;?</a></li></ol></li><li><b>Les finitions</b><ol><li><a href="#q11">Quelles finitions proposez-vous&nbsp;?</a></li><li><a href="#q12">Une pièce peut-elle passer pour du métal&nbsp;?</a></li></ol></li><li><b>Les limites</b><ol><li><a href="#q13">Qu'est-ce que vous ne faites pas&nbsp;?</a></li><li><a href="#q14">Mes fichiers restent-ils confidentiels&nbsp;?</a></li></ol></li><li><b>Paiement et livraison</b><ol><li><a href="#q15">Comment se passe le paiement&nbsp;?</a></li><li><a href="#q16">Livrez-vous&nbsp;?</a></li></ol></li></ul>
+<img src="images/barre.gif" width="100%" height="6" alt="">
+<h3>LA COMMANDE</h3><a name="q1"></a><p><b><font face="Arial, Helvetica">1. Comment se passe une commande&nbsp;?</font></b></p><p>Vous décrivez votre projet, nous étudions sa fabrication et vous envoyons un devis : la pièce, sa matière, sa finition, ce qui est inclus, le prix et le délai. Vous répondez « bon pour accord », la fabrication démarre, puis la pièce est retirée à l'atelier ou livrée.</p><p align="right"><font size="1"><a href="#haut">[ Haut de page ]</a></font></p><a name="q2"></a><p><b><font face="Arial, Helvetica">2. Que dois-je envoyer pour avoir un devis&nbsp;?</font></b></p><p>Le fichier 3D si vous l'avez (STL, OBJ, STEP, 3MF), sinon un croquis, une photo, une référence ou une pièce déjà existante, même cassée. Vous pouvez glisser vos fichiers dans le <a href="contact.html">formulaire de contact</a>.</p><p align="right"><font size="1"><a href="#haut">[ Haut de page ]</a></font></p><a name="q3"></a><p><b><font face="Arial, Helvetica">3. Je n'ai pas de fichier 3D, c'est possible&nbsp;?</font></b></p><p>Oui, c'est même le cœur du travail : on conçoit la pièce à partir d'un croquis, d'une photo ou d'un objet de référence.</p><p align="right"><font size="1"><a href="#haut">[ Haut de page ]</a></font></p><a name="q4"></a><p><b><font face="Arial, Helvetica">4. Pouvez-vous reproduire une pièce existante&nbsp;?</font></b></p><p>Oui : une pièce cassée, perdue ou introuvable peut être remodélisée à partir de l'original, de photos et de mesures, puis imprimée dans un matériau adapté à son usage. La copie d'un objet protégé (design, marque) demande l'accord de son titulaire.</p><p align="right"><font size="1"><a href="#haut">[ Haut de page ]</a></font></p><a name="q5"></a><p><b><font face="Arial, Helvetica">5. Quels sont les délais&nbsp;?</font></b></p><p>Le délai exact figure sur le devis. Il court à partir de la réception du fichier validé et de l'acompte, pas de la date de la demande. Une urgence est possible selon la disponibilité de l'atelier.</p><p align="right"><font size="1"><a href="#haut">[ Haut de page ]</a></font></p><a name="q6"></a><p><b><font face="Arial, Helvetica">6. Travaillez-vous avec les particuliers&nbsp;?</font></b></p><p>Oui, tout à fait. L'atelier accompagne aussi bien les particuliers que les professionnels, que ce soit pour une pièce unique ou une série.</p>
+          <p>L'atelier intervient notamment pour la réparation et le remplacement de pièces cassées, introuvables dans le commerce ou obsolètes (électroménager, fixations, outillage, auto/moto), la réalisation de projets personnels et créatifs (objets sur mesure, figurines, décors, maquettes ou accessoires de cosplay), ainsi que le prototypage d'idées ou d'inventions personnelles.</p>
+          <p>Que vous ayez déjà un fichier 3D prêt à l'emploi (STL, STEP, OBJ) ou simplement un croquis, des dimensions ou la pièce d'origine usée à reproduire, un devis personnalisé est établi avant chaque fabrication.</p><p align="right"><font size="1"><a href="#haut">[ Haut de page ]</a></font></p><h3>LA FABRICATION</h3><a name="q7"></a><p><b><font face="Arial, Helvetica">7. Avec quelles machines&nbsp;?</font></b></p><p>Notre parc machines contient des imprimantes FDM et SLA.</p><p align="right"><font size="1"><a href="#haut">[ Haut de page ]</a></font></p><a name="q8"></a><p><b><font face="Arial, Helvetica">8. Quelle taille maximum&nbsp;?</font></b></p><p>Pas de limites ! Les pièces peuvent être découpées en éléments imprimés séparément, puis assemblés et finis pour que les joints disparaissent.</p><p align="right"><font size="1"><a href="#haut">[ Haut de page ]</a></font></p><a name="q9"></a><p><b><font face="Arial, Helvetica">9. Quelle précision&nbsp;?</font></b></p><p>En filament, ± 0,3 mm (ou ± 0,5 % sur les grandes cotes), avec un détail minimum de 0,8 mm. En résine, ± 0,15 mm (ou ± 0,3 %), avec un détail minimum de 0,3 mm. Pour une cote critique, on imprime d'abord un échantillon, on le mesure, puis on corrige le fichier.</p><p align="right"><font size="1"><a href="#haut">[ Haut de page ]</a></font></p><a name="q10"></a><p><b><font face="Arial, Helvetica">10. Quels matériaux&nbsp;?</font></b></p><p>En filament : PLA, PETG, ABS, ASA, TPU, nylon, polycarbonate, et des filaments chargés en fibre de carbone. En résine : standard, transparente, renforcée et flexible. Le matériau est choisi selon l'usage de la pièce : lumière, chaleur, extérieur, manipulation.</p><p align="right"><font size="1"><a href="#haut">[ Haut de page ]</a></font></p><h3>LES FINITIONS</h3><a name="q11"></a><p><b><font face="Arial, Helvetica">11. Quelles finitions proposez-vous&nbsp;?</font></b></p><p>Du brut d'impression au fini de type injection : ponçage, lissage au mastic et à l'apprêt (plus aucune strie visible), peinture, patine, vernis, et polissage pour des pièces transparentes.</p><p align="right"><font size="1"><a href="#haut">[ Haut de page ]</a></font></p><a name="q12"></a><p><b><font face="Arial, Helvetica">12. Une pièce peut-elle passer pour du métal&nbsp;?</font></b></p><p>Oui, à l'œil et à la caméra : effet métal, chrome, patine, poids ajouté. En revanche, l'atelier n'imprime pas directement en métal ; une pièce en métal massif peut être sous-traitée sur demande.</p><p align="right"><font size="1"><a href="#haut">[ Haut de page ]</a></font></p><h3>LES LIMITES</h3><a name="q13"></a><p><b><font face="Arial, Helvetica">13. Qu'est-ce que vous ne faites pas&nbsp;?</font></b></p><p>Les pièces médicales ou dentaires, les pièces de sécurité soumises à de très fortes charges, et la copie d'un objet protégé sans preuve de droits. Au-delà de plusieurs centaines d'exemplaires, le moulage ou l'injection devient plus intéressant : on vous le dira.</p><p align="right"><font size="1"><a href="#haut">[ Haut de page ]</a></font></p><a name="q14"></a><p><b><font face="Arial, Helvetica">14. Mes fichiers restent-ils confidentiels&nbsp;?</font></b></p><p>Oui. Ils servent uniquement à étudier, chiffrer et fabriquer votre pièce. Ils ne sont ni réutilisés ni republiés, et une pièce n'apparaît dans nos réalisations qu'avec votre accord écrit. Voir la <a href="confidentialite.html">politique de confidentialité</a>.</p><p align="right"><font size="1"><a href="#haut">[ Haut de page ]</a></font></p><h3>PAIEMENT ET LIVRAISON</h3><a name="q15"></a><p><b><font face="Arial, Helvetica">15. Comment se passe le paiement&nbsp;?</font></b></p><p>Un acompte de 50 % est demandé à la commande et le solde à la livraison. Les prix sont nets : TVA non applicable, art. 293 B du CGI. Le détail est dans les <a href="cgv.html">conditions générales de vente</a>.</p><p align="right"><font size="1"><a href="#haut">[ Haut de page ]</a></font></p><a name="q16"></a><p><b><font face="Arial, Helvetica">16. Livrez-vous&nbsp;?</font></b></p><p>Les pièces se retirent à l'atelier, 63 bis rue Ramey, 75018 Paris, ou sont livrées selon les modalités et frais indiqués sur le devis.</p><p align="right"><font size="1"><a href="#haut">[ Haut de page ]</a></font></p>
+    </td></tr></table>
+  </td>
+</tr>
+<tr><td colspan="2" align="center">
+  <img src="images/barre.gif" width="560" height="6" alt=""><br>
+  <font size="2">[ <a href="accueil.html">Work</a> | <a href="about.html">About</a> | <a href="contact.html">Contact</a> | <a href="faq.html">FAQ</a> ]</font><br>
+  <font size="1">[ <a href="mentions-legales.html">Mentions l&eacute;gales</a> | <a href="confidentialite.html">Confidentialit&eacute;</a> | <a href="cgv.html">CGV</a> ]</font>
+  <p><img src="images/badge-fizelab.gif" width="88" height="31" border="0" alt=""> <img src="images/badge-3d.gif" width="88" height="31" border="0" alt=""> <img src="images/badge-main.gif" width="88" height="31" border="0" alt=""> <img src="images/badge-800.gif" width="88" height="31" border="0" alt=""></p>
+  <font face="Arial, Helvetica" size="1">&copy; 2026 Fize LAB &middot; 63 bis rue Ramey, 75018 Paris &middot; Tous droits r&eacute;serv&eacute;s.<br>
+  Derni&egrave;re mise &agrave; jour : 3 décembre 2026 &middot; Webmaster : <a href="mailto:contact@fizelab.com">contact@fizelab.com</a><br>
+  Site optimis&eacute; pour Netscape Navigator 4 et Internet Explorer 5, en 800 x 600.</font><br><br>
+</td></tr>
+</table>
+</center>
 </body>
 </html>
