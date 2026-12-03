@@ -1,0 +1,162 @@
+/* ═══ Fize LAB — édition 1999 ═════════════════════════════════════════════════════════
+   Couche posée par-dessus la V3 (site-portfolio-v3, inchangée) : même mise en page, même typo
+   (VG5000), mêmes couleurs (noir et blanc). Ce qui change : l'époque. Écran 1 bit d'un Mac de
+   bureau, boutons en relief, curseurs pixel, images qui se chargent comme sur un modem 56K.
+   Le script qui va avec : retro.js (intro, curseurs, transitions). */
+
+/* ── Toujours en clair : un écran 1 bit, c'est du blanc et du noir ─────────────────── */
+:root { color-scheme: light; --bg: #fff; --ink: #000; --text: #000; --mute: #555; --faint: #aaa;
+  --line: #000; --ph: #fff; --ph-ink: #888; --veil: rgba(255,255,255,.97); --trame: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='2' height='2'%3E%3Crect width='1' height='1' fill='%23000'/%3E%3Crect x='1' y='1' width='1' height='1' fill='%23000'/%3E%3C/svg%3E"); }
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #fff; --ink: #000; --text: #000; --mute: #555; --faint: #aaa; --line: #000; --ph: #fff; --ph-ink: #888; --veil: rgba(255,255,255,.97); }
+}
+::selection { background: #000; color: #fff; }
+
+/* ── Écran cathodique : fines lignes de balayage, très légères, par-dessus tout ──────── */
+body::after {
+  content: ""; position: fixed; inset: 0; z-index: 9990; pointer-events: none;
+  background: repeating-linear-gradient(to bottom, rgba(0,0,0,.045) 0 1px, transparent 1px 3px);
+}
+
+/* ── Le logo 3D en basse définition, pixels nets (la définition est réduite par retro.js) ── */
+#scene, .orbit-canvas, canvas { image-rendering: pixelated; image-rendering: crisp-edges; }
+.logo-flat img { image-rendering: pixelated; }
+
+/* ── Barres de défilement à l'ancienne ───────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 16px; height: 16px; }
+::-webkit-scrollbar-track { background: #fff var(--trame); background-size: 2px 2px; border-left: 2px solid #000; }
+::-webkit-scrollbar-thumb { background: #fff; border: 2px solid #000; }
+::-webkit-scrollbar-thumb:active { background: #000; }
+
+/* ── Menu : boutons en relief, ombre dure ; on appuie, ils s'enfoncent ─────────────────── */
+nav { mix-blend-mode: normal; gap: 8px; align-items: flex-start; }
+nav:hover a { opacity: 1; }
+nav a {
+  background: #fff; color: #000; text-decoration: none; padding: 5px 10px 3px;
+  border: 2px solid #000; box-shadow: 3px 3px 0 #000; transition: none;
+}
+nav a:hover { transform: none; background: #000; color: #fff; }
+nav a:active, nav a[aria-current="page"] { transform: translate(3px, 3px); box-shadow: none; text-decoration: none; }
+nav a[aria-current="page"]::before { content: "▶ "; }
+.back, body.projet .back {
+  background: #fff; color: #000; border: 2px solid #000; box-shadow: 3px 3px 0 #000; padding: 6px 10px 4px; margin: 0;
+}
+.back:hover { opacity: 1; background: #000; color: #fff; }
+.back:active { transform: translate(3px, 3px); box-shadow: none; }
+
+/* ── Grands titres : lettres creuses et ombre portée, façon titre de CD-ROM ──────────── */
+.work-head .wt, .p-head h1 {
+  color: #fff; -webkit-text-stroke: 2px #000; paint-order: stroke fill;
+  text-shadow: 5px 5px 0 #000;
+}
+.p-head h1.printed .stretch { -webkit-text-stroke: 2px #000; }
+
+/* ── Ligne sous le logo : machine à écrire, curseur qui clignote ─────────────────────── */
+.bl-mot, .bl-mot.sort, .bl-mot.entre { transition: none; opacity: 1; transform: none; filter: none; }
+.bl-mot::after { content: "█"; margin-left: .15em; animation: retro-clignote 1s steps(1) infinite; }
+@keyframes retro-clignote { 50% { opacity: 0; } }
+.cue { animation: retro-cue 1.2s steps(2) infinite; }
+@keyframes retro-cue { 50% { transform: translate(-50%, 6px); } }
+
+/* ── Liste des projets : sélection inversée, comme une ligne choisie dans le Finder ───── */
+.rows:hover li, .rows:hover li:hover { color: #000; }
+.rows li:hover { background: #000; color: #fff; }
+.rows li:hover .t, .rows li:not([style*="--g-light"]):hover .t {
+  background: none; -webkit-text-fill-color: #fff; color: #fff; animation: none; transform: translateX(14px); transition: none;
+}
+.rows li:hover .n, .rows li:hover .m { color: #fff; }
+.rows li:hover .n::before { content: "▶ "; }
+.rows .t { transition: none; }
+/* la photo qui glisse : une petite fenêtre avec ombre dure (mouvement saccadé : retro.js) */
+.flyer { border: 2px solid #000; box-shadow: 6px 6px 0 #000; background: #fff; image-rendering: pixelated; }
+
+/* ── Bandeau : un vrai <marquee>, qui avance par à-coups ───────────────────────────── */
+.bandeau { border-top: 2px solid #000; border-bottom: 2px solid #000; }
+.bandeau-piste { animation-timing-function: steps(560); }
+
+/* ── Projet précédent / suivant : deux gros boutons ─────────────────────────────────── */
+.p-next { border-top: 0; gap: 16px; }
+.p-next a { border: 2px solid #000; box-shadow: 5px 5px 0 #000; padding: 18px 20px 24px; background: #fff; }
+.p-next a + a { border-left: 2px solid #000; padding-right: 20px; }
+.p-next a:hover { background: #000; color: #fff; }
+.p-next a:hover .label { color: #fff; }
+.p-next a:active { transform: translate(5px, 5px); box-shadow: none; }
+.p-next a:first-child:hover .t, .p-next a + a:hover .t { transform: none; }
+
+/* ── Photos : bord noir, et chargement progressif « modem » (classe posée par retro.js) ── */
+.p-gallery img, .p-hero, .strip img, .figs img { border: 2px solid #000; }
+.modem { animation: retro-modem 1.3s steps(7, end) both; }
+@keyframes retro-modem {
+  0%   { clip-path: inset(0 0 100% 0); filter: blur(10px) contrast(1.4) grayscale(1); }
+  45%  { filter: blur(5px) contrast(1.2) grayscale(.6); }
+  100% { clip-path: inset(0 0 0 0); filter: none; }
+}
+
+/* ── Entrée des pages : les blocs se dessinent par paliers, de haut en bas ──────────── */
+@media (prefers-reduced-motion: no-preference) {
+  .entree { animation: retro-entree .36s steps(4, end) both; animation-delay: calc(var(--i, 0) * 70ms + 60ms); }
+}
+@keyframes retro-entree { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+
+/* ── Écran de chargement des pages : barre de progression en blocs ─────────────────── */
+#loading .ld-3d { display: none; }
+#ld-pc { color: #000; font-size: 14px; border: 2px solid #000; box-shadow: 4px 4px 0 #000; padding: 10px 14px 8px; background: #fff; }
+#ld-pc::before { content: "CHARGEMENT...  "; }
+
+/* ── Pied de page : les petits boutons 88 × 31 de l'époque ──────────────────────────── */
+.retro-badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; width: 100%; margin-top: 10px; }
+.retro-badges span {
+  width: 88px; height: 31px; display: grid; place-items: center; text-align: center;
+  border: 1px solid #000; font-size: 9px; line-height: 1.05; letter-spacing: .04em; color: #000; background: #fff;
+}
+.retro-badges span:nth-child(2n) { background: #000; color: #fff; }
+.retro-badges span.trame { background: #fff var(--trame); background-size: 2px 2px; }
+.retro-badges span.trame b { background: #fff; padding: 2px 4px; font-weight: 400; }
+.retro-badges small { font-size: 10px; color: var(--mute); margin-left: 8px; }
+body.contact .retro-badges span { border-color: #fff; }
+body.contact .retro-badges span.trame b { color: #000; }
+
+/* ── Curseur : traînée d'étoiles (retro.js) ───────────────────────────────────────── */
+.retro-etoile {
+  position: fixed; z-index: 9995; pointer-events: none; font-size: 12px; line-height: 1; color: #000;
+  animation: retro-etoile .7s steps(5) forwards;
+}
+@keyframes retro-etoile { to { translate: 0 22px; opacity: 0; scale: .4; } }
+body.contact .retro-etoile { color: #fff; }
+
+/* ── Changement de page : rectangles de zoom, comme une fenêtre qui s'ouvre ─────────── */
+.retro-zoom { position: fixed; z-index: 9996; pointer-events: none; border: 1px dashed #000; outline: 1px dashed #fff; outline-offset: -2px; }
+html.retro-attente, html.retro-attente * { cursor: var(--sablier, wait) !important; }
+
+/* ── L'intro (accueil, une fois par visite) ──────────────────────────────────────────── */
+html.retro-boot { background: #000; }
+html.retro-boot body { overflow: hidden; opacity: 0; }   /* l'intro est posée sur <html> : la page reste cachée dessous */
+html.retro-boot #stage, html.retro-boot .orbit-canvas { visibility: hidden; }
+#retro-boot {
+  position: fixed; inset: 0; z-index: 9993; background: #000; color: #fff;
+  font: 400 clamp(13px, 1.5vw, 20px)/1.5 "VG5000", Menlo, monospace; letter-spacing: .04em;
+}
+#retro-boot .ecran { position: absolute; inset: 0; padding: clamp(20px, 6vh, 64px) clamp(20px, 6vw, 80px); white-space: pre-wrap; }
+#retro-boot .ecran::after { content: "█"; animation: retro-clignote .8s steps(1) infinite; }
+#retro-boot .ligne-crt { position: absolute; left: 0; right: 0; top: 50%; height: 2px; background: #fff; transform-origin: center; }
+#retro-boot canvas { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; }
+#retro-boot .barre { display: inline-block; letter-spacing: 0; }
+#retro-skip {
+  position: fixed; right: clamp(16px, 3vw, 32px); bottom: clamp(16px, 3vh, 28px); z-index: 9994;
+  font: 400 13px/1 "VG5000", Menlo, monospace; letter-spacing: .06em; color: #000; background: #fff;
+  border: 2px solid #fff; box-shadow: 3px 3px 0 #777; padding: 9px 12px 7px; cursor: pointer;
+}
+#retro-skip:hover { background: #000; color: #fff; }
+#retro-skip:active { transform: translate(3px, 3px); box-shadow: none; }
+/* le logo arrive comme une image qui s'allume sur un vieil écran */
+.retro-allume { animation: retro-allume .9s steps(9, end) both; }
+@keyframes retro-allume {
+  0%   { clip-path: inset(49.5% 0 49.5% 0); filter: brightness(3) contrast(2); }
+  30%  { clip-path: inset(30% 0 30% 0); }
+  100% { clip-path: inset(0 0 0 0); filter: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modem, .retro-allume, .entree { animation: none; }
+  .bl-mot::after, .cue { animation: none; }
+}

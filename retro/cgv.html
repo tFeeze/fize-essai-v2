@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<script>
+// Fize LAB — édition 1999 : posé en tout début d'en-tête, avant le moteur 3D.
+// 1) le logo 3D se calcule en basse définition (affiché en gros pixels par retro.css) ;
+// 2) accueil, première visite de la session : on prépare l'intro (la page reste cachée dessous).
+(() => {
+  try { const k = innerWidth < 800 ? 0.5 : 0.3; Object.defineProperty(window, 'devicePixelRatio', { get: () => k, configurable: true }); } catch (e) {}
+  try {
+    const p = location.pathname.split('/').pop();
+    if ((p === '' || p === 'index.html') && !location.hash && !sessionStorage.getItem('fize99-intro')
+        && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('retro-boot');
+  } catch (e) {}
+})();
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conditions générales de vente — Fize</title>
+<meta name="description" content="Conditions générales de vente des prestations sur devis d'Fize LAB : conception, impression 3D et finition.">
+<link rel="stylesheet" href="site.css?v=392e3a13">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="canonical" href="https://fizelab.com/cgv.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Fize LAB">
+  <meta property="og:title" content="Conditions générales de vente — Fize LAB">
+  <meta property="og:description" content="Conditions générales des prestations sur devis.">
+  <meta property="og:url" content="https://fizelab.com/cgv.html">
+  <meta property="og:image" content="https://fizelab.com/img/justice-cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:locale" content="fr_FR">
+<script>try{if(0)document.documentElement.classList.add('warp-in')}catch(e){}</script>
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="retro.css?v=59d707c0">
+</head>
+<!-- CGV : prestations sur devis, sans vente en ligne. Elles sont acceptées par le « bon pour accord »
+     donné sur le devis (templates/devis.md), pas sur le site. Sources : data/entreprise.md, data/capacites.md.
+     À faire relire par un juriste avant mise en ligne. -->
+<body class="legal">
+  <a class="skip" href="#contenu">Aller au contenu</a>
+  <nav aria-label="Menu principal">
+    <a href="index.html">Work</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+    <a href="faq.html">FAQ</a>
+  </nav>
+  <div class="top-reseaux"><a href="https://www.instagram.com/3dprint_by_fize/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram @3dprint_by_fize"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg></a><a href="https://www.tiktok.com/@3dprint.by.fize" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok @3dprint.by.fize"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h3c.3 2.2 1.7 3.6 4 3.8v3.1c-1.6 0-3-.5-4-1.2V15a6 6 0 1 1-6-6v3.2A2.8 2.8 0 1 0 14 15V3z" fill="currentColor"/></svg></a></div>
+  <main id="contenu">
+    <h1>Conditions générales de vente</h1>
+    <p>En vigueur au [DATE DE MISE EN LIGNE À COMPLÉTER].</p>
+
+    <h2>1. Qui vend</h2>
+    <p>Tom Fize, entrepreneur individuel (EI), « Fize LAB » — 63 bis rue Ramey, 75018 Paris.
+      SIRET 939 526 711 00022, RCS Paris 939 526 711, Répertoire des métiers 939 526 711 75.
+      Contact : <a href="mailto:contact@fize-lab.com">contact@fize-lab.com</a> — Téléphone : <a href="tel:+33644950100">06 44 95 01 00</a>.</p>
+
+    <h2>2. Ce qui est vendu</h2>
+    <p>Des pièces conçues, imprimées en 3D (filament ou résine) et finies à la main, réalisées sur mesure
+      selon la demande du client : accessoires et décors, objets de marque, prototypes, pièces techniques.
+      Rien n'est vendu directement sur ce site : chaque commande fait l'objet d'un devis personnalisé,
+      qui décrit la pièce, ses dimensions, sa matière, sa finition, ce qui est inclus et non inclus, le prix et le délai.</p>
+
+    <h2>3. Devis et commande</h2>
+    <p>Le devis est valable 30 jours. La commande est conclue quand le client répond « bon pour accord » au devis,
+      par écrit ; cette réponse vaut acceptation du devis et des présentes conditions, qui sont jointes ou
+      accessibles depuis le devis. En cas de contradiction, le devis l'emporte sur les présentes conditions.</p>
+    <p>Le nombre d'allers-retours inclus (validations, corrections) est fixé au devis. Au-delà, ou pour une
+      modification demandée après validation, le temps passé est facturé en plus.
+      Si le client annule sa commande après le « bon pour accord », l'acompte reste acquis à l'atelier ;
+      si le travail déjà réalisé dépasse le montant de l'acompte, il est facturé.</p>
+
+    <h2>4. Prix et paiement</h2>
+    <p>Les prix sont en euros, TVA non applicable (art. 293 B du CGI) : le prix indiqué est le prix total à payer,
+      hors frais de livraison s'ils sont mentionnés à part sur le devis.</p>
+    <p>Un acompte de 50 % est demandé à la commande ; le solde est payé à la livraison ou au retrait.
+      Moyens de paiement acceptés : carte bancaire et virement.</p>
+
+    <h2>5. Délai, retrait et livraison</h2>
+    <p>Le délai indiqué au devis court à compter de la réception du fichier ou du bon à tirer validé <em>et</em> de l'acompte,
+      et non de la date de la demande. Les pièces sont à retirer à l'atelier, à Paris 18e, sur rendez-vous, ou livrées selon les modalités et
+      les frais indiqués au devis : livraison dans Paris (par l'atelier ou par coursier), envoi express par Chronopost,
+      ou livraison et installation sur un plateau, un tournage ou un stand. La livraison est toujours payante, à la charge du client.
+      Pour un client professionnel, les pièces voyagent à ses risques dès leur remise au transporteur ; une assurance du transport
+      peut être ajoutée au devis à sa demande. Pour un client particulier, l'envoi est assuré et l'assurance est comprise
+      dans les frais de livraison.
+      Les pièces non retirées sont gardées un mois à compter de l'avis de mise à disposition. Passé ce délai, et après une
+      relance restée sans réponse, elles peuvent être détruites ; les sommes dues restent dues.</p>
+    <p>Pour un client particulier, si la livraison dépasse
+      le délai convenu, il peut, après une mise en demeure restée sans effet, résoudre le contrat (art. L216-6 du Code de la consommation).</p>
+
+    <h2>6. Fichiers et propriété intellectuelle</h2>
+    <p>Le client garantit détenir les droits sur les fichiers, images et références qu'il transmet. Les fichiers du client
+      ne sont ni réutilisés, ni republiés sans son accord écrit. Une pièce réalisée pour un client n'est montrée dans le
+      portfolio de l'atelier qu'avec son accord écrit.</p>
+
+    <h2>7. Conformité et reprise</h2>
+    <p>Les pièces respectent les tolérances indiquées au devis. Une pièce non conforme à ces tolérances est réimprimée sans frais.
+      Une pièce conforme au devis mais qui ne convient finalement pas à l'usage envisagé n'est pas reprise lorsque l'étude de
+      fabricabilité a été transmise et acceptée par le client avant fabrication.</p>
+
+    <h2>8. Clients particuliers</h2>
+    <h3>Droit de rétractation</h3>
+    <p>Lorsque le contrat est conclu à distance (par e-mail, par exemple) avec un particulier, celui-ci dispose en principe de
+      14 jours pour se rétracter, à compter de la réception du bien. <strong>Ce droit ne s'applique pas</strong> aux biens confectionnés
+      selon les spécifications du consommateur ou nettement personnalisés (art. L221-28, 3° du Code de la consommation),
+      ce qui est le cas de la plupart des pièces réalisées sur mesure ; le devis précise si la pièce commandée est concernée.
+      Quand il s'applique, le particulier peut l'exercer par toute déclaration claire, ou avec le formulaire ci-dessous ;
+      il est remboursé au plus tard 14 jours après, par le même moyen de paiement.</p>
+    <h3>Garanties légales</h3>
+    <p>Le particulier bénéficie de la garantie légale de conformité pendant 2 ans à compter de la délivrance du bien
+      (art. L217-3 et suivants du Code de la consommation) et de la garantie contre les vices cachés
+      (art. 1641 et suivants du Code civil). Ces garanties s'appliquent indépendamment de toute garantie commerciale.</p>
+    <h3>Réclamations et médiation</h3>
+    <p>Toute réclamation s'adresse d'abord à <a href="mailto:contact@fize-lab.com">contact@fize-lab.com</a>. Si aucune solution n'est
+      trouvée, le particulier peut recourir gratuitement au médiateur de la consommation :
+      [MÉDIATEUR À CHOISIR : nom, adresse, site internet].</p>
+
+    <h2>9. Clients professionnels</h2>
+    <p>Pas de droit de rétractation. Paiement à réception de facture, ou à 15 jours si le devis le prévoit.
+      Tout retard de paiement entraîne des pénalités au taux égal à trois fois le taux d'intérêt légal, ainsi qu'une indemnité
+      forfaitaire de 40 € pour frais de recouvrement (art. L441-10 du Code de commerce). Les pièces restent la propriété de
+      l'atelier jusqu'au paiement complet du prix (réserve de propriété). En cas de litige entre professionnels, le tribunal
+      compétent est celui de Paris.</p>
+    <p>La responsabilité de l'atelier est limitée au montant de la commande concernée ; les dommages indirects
+      (perte d'exploitation, journée de tournage, manque à gagner) sont exclus. Un retard de livraison n'entraîne
+      de pénalités que si le devis le prévoit.</p>
+
+    <h2>10. Loi applicable</h2>
+    <p>Les présentes conditions sont soumises au droit français. Pour les particuliers, le tribunal compétent est déterminé
+      par les règles de droit commun.</p>
+
+    <h2>Annexe — Formulaire de rétractation</h2>
+    <p>(À compléter et renvoyer uniquement si vous souhaitez vous rétracter, lorsque ce droit s'applique.)</p>
+    <p>À l'attention de Tom Fize (EI), Fize LAB, 63 bis rue Ramey, 75018 Paris — contact@fize-lab.com :<br>
+      Je vous notifie par la présente ma rétractation du contrat portant sur la commande ci-dessous :<br>
+      Référence du devis : ……… — Commandé le : ……… / reçu le : ………<br>
+      Nom du client : ……… — Adresse du client : ………<br>
+      Date : ……… — Signature (en cas d'envoi sur papier) : ………</p>
+  </main>
+  <div class="home-reseaux legal-reseaux"><span class="label">Suivre l'atelier</span><div class="reseaux"><a class="reseau" href="https://www.instagram.com/3dprint_by_fize/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg><span>Instagram</span><em>@3dprint_by_fize</em></a><a class="reseau" href="https://www.tiktok.com/@3dprint.by.fize" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h3c.3 2.2 1.7 3.6 4 3.8v3.1c-1.6 0-3-.5-4-1.2V15a6 6 0 1 1-6-6v3.2A2.8 2.8 0 1 0 14 15V3z" fill="currentColor"/></svg><span>TikTok</span><em>@3dprint.by.fize</em></a><span class="reseau sans-lien"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><rect x="7" y="10" width="2.4" height="7" fill="currentColor"/><circle cx="8.2" cy="7.4" r="1.4" fill="currentColor"/><path d="M11.5 10h2.3v1.1c.5-.8 1.4-1.3 2.5-1.3 1.9 0 2.7 1.2 2.7 3.2v4h-2.4v-3.6c0-1-.4-1.6-1.2-1.6s-1.5.6-1.5 1.7V17h-2.4z" fill="currentColor"/></svg><span>LinkedIn</span></span></div></div>
+  <footer class="site-foot">
+    <a href="mentions-legales.html">Mentions légales</a>
+    <a href="confidentialite.html">Confidentialité</a>
+    <a href="faq.html">FAQ</a>
+    <a href="cgv.html">CGV</a>
+  </footer>
+<script>
+// ── Transition vers un projet : le logo chrome se transforme ─────────────────────────────
+// Départ (n'importe quelle page) : le logo quitte sa place, pivote en 3D et grandit jusqu'à couvrir
+// l'écran de chrome ; on change de page. Arrivée (page projet) : le chrome recouvre l'écran puis se
+// replie en pivotant jusqu'au médaillon, et la page apparaît derrière.
+// Une image du logo (img/logo-chrome.webp) fait le travail : identique sur ordinateur et téléphone,
+// et indépendante du moteur 3D (qui recharge à chaque page). Injecté en ligne par build.py.
+(() => {
+  const SLUGS = ["buste", "disque-squeezie", "micro", "kit-rose", "garfield", "plaque-logo", "bijoux", "justice", "scooter", "guitare-chicha"];
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const KEY = 'fize-warp';
+  const TRAVERSEE = false;   // animation « on passe à travers l'étoile du logo » retirée (Tom, 23/11) — true pour la rétablir
+  // pivot : le centre de l'étoile (mesuré sur l'image du logo) ; SR = rayon du disque inscrit dans l'étoile
+  const OX = 0.5766, OY = 0.4714, SR = 0.0968, RATIO = 733 / 744;
+
+  // où est le logo à l'écran (centre et largeur) : l'image sur téléphone, sinon le cadre du logo 3D
+  function logoBox() {
+    const flat = document.querySelector('.logo-flat');
+    if (flat && flat.offsetWidth) { const r = flat.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, w: r.width }; }
+    const st = document.getElementById('stage');
+    if (!st) return { x: innerWidth / 2, y: innerHeight / 2, w: 120 };
+    const r = st.getBoundingClientRect(), f = (window.LOGO_CONFIG || {}).frame ?? 0.42;
+    return { x: r.left + r.width / 2, y: r.top + r.height / 2, w: Math.min(f, f * r.width / r.height) * r.height };
+  }
+  function layer() {
+    const wrap = document.createElement('div'); wrap.className = 'warp';
+    const im = new Image(); im.src = 'img/logo-chrome.webp'; im.alt = '';
+    wrap.appendChild(im); document.body.appendChild(wrap);
+    return { wrap, im };
+  }
+  // position : le pivot du logo posé sur (x, y), largeur w, rotation a (degrés)
+  const pose = (w, x, y, a, base) => {
+    const s = w / base;
+    return `translate(${x - OX * base}px, ${y - OY * base * RATIO}px) rotateY(${a}deg) rotateZ(${a / 8}deg) scale(${s})`;
+  };
+  // largeur où le logo, centré sur son étoile, couvre tout l'écran ; puis largeur où l'étoile seule le couvre
+  const coverW = () => Math.max(innerWidth / Math.min(OX, 1 - OX), innerHeight / Math.min(OY, 1 - OY) / RATIO) * 0.52;
+  const throughW = () => Math.hypot(innerWidth, innerHeight) / 2 / SR * 1.15;
+
+  const touch = matchMedia('(pointer: coarse)').matches;
+  // aperçu de la page projet : une page chargée d'avance (au survol), invisible, réutilisée au clic
+  let peekEl = null;
+  function preview(url) {
+    const src = url + (url.includes('?') ? '&' : '?') + 'apercu';
+    if (peekEl && peekEl.dataset.src === src) return peekEl;
+    peekEl?.remove();
+    const peek = document.createElement('iframe');
+    peek.className = 'warp-peek'; peek.setAttribute('aria-hidden', 'true'); peek.tabIndex = -1;
+    peek.dataset.src = src; peek.src = src; peek.style.visibility = 'hidden';   // visible seulement pendant la transition (logo3d.js)
+    peek.onload = () => {
+      try {                                         // dans l'aperçu : ni logo, ni écran de chargement
+        const st = peek.contentDocument.createElement('style');
+        st.textContent = '#stage,#loading,.warp,.warp-peek{display:none!important}';
+        peek.contentDocument.head.appendChild(st);
+      } catch {}
+      peek.classList.add('on');
+    };
+    document.body.appendChild(peek);
+    return (peekEl = peek);
+  }
+  function warpTo(url) {
+    const go = () => { try { sessionStorage.setItem(KEY, '1'); } catch {} location.href = url; };
+    if (!TRAVERSEE || touch || !window.logoWarpOut) return go();   // plus de traversée du logo : on ouvre le projet directement (Tom, 23/11)   // téléphone : on ouvre le projet directement, sans passer par le logo (Tom, 20/11)
+    // la page du projet doit être prête avant de lancer l'animation (la charger pendant figerait le logo) :
+    // ordinateur → préparée au survol ; téléphone → préparée dès que le doigt touche le lien. Si elle
+    // n'est pas encore là, on l'attend un court instant (0,8 s au plus), puis on part quoi qu'il arrive.
+    const ready = () => peekEl && peekEl.dataset.src.startsWith(url) && peekEl.classList.contains('on');
+    if (!peekEl || !peekEl.dataset.src.startsWith(url)) preview(url);
+    const start = () => {
+      if (started) return; started = true;
+      const run3d = window.logoWarpOut();
+      if (!run3d) return go();
+      if (ready()) peekEl.classList.add('go'); else { peekEl?.remove(); peekEl = null; }
+      run3d.then(go); setTimeout(go, 1600);
+    };
+    let started = false;
+    if (ready()) return start();
+    peekEl.addEventListener('load', () => requestAnimationFrame(() => requestAnimationFrame(start)), { once: true });
+    setTimeout(start, 800);
+    return;
+  }
+  function warpImage(url) {
+    const go = () => { try { sessionStorage.setItem(KEY, '1'); } catch {} location.href = url; };
+    const b = logoBox(), { wrap, im } = layer(), base = 400;
+    im.style.width = base + 'px'; im.style.transformOrigin = `${OX * 100}% ${OY * 100}%`;
+    // le pivot part de sa vraie place sur le logo affiché
+    const sx = b.x + (OX - 0.5) * b.w, sy = b.y + (OY - 0.5) * b.w * RATIO;
+    // aberration chromatique : franges rouge / cyan qui s'écartent en approchant
+    im.animate([
+      { filter: 'none' },
+      { filter: 'drop-shadow(0.6px 0 0 rgba(255,0,70,.75)) drop-shadow(-0.6px 0 0 rgba(0,210,255,.75))', offset: 0.7 },
+      { filter: 'drop-shadow(1.2px 0 0 rgba(255,0,70,.8)) drop-shadow(-1.2px 0 0 rgba(0,210,255,.8))' },
+    ], { duration: 820, easing: 'ease-in', fill: 'forwards' });
+    const anim = im.animate([
+      { transform: pose(b.w, sx, sy, 0, base) },
+      { transform: pose(b.w * 1.5, innerWidth / 2, innerHeight / 2, 0, base), offset: 0.45 },
+      { transform: pose(coverW(), innerWidth / 2, innerHeight / 2, 360, base) },
+    ], { duration: 820, easing: 'cubic-bezier(.6,0,.35,1)', fill: 'forwards' });
+    document.documentElement.classList.add('warping');            // la page s'efface sous le chrome
+    anim.onfinish = go;
+    setTimeout(go, 1200);                                           // filet de sécurité
+  }
+  window.warpTo = warpTo;
+
+
+  // ── Entrée des pages (ordinateur et téléphone) : tout arrive l'un après l'autre, de haut en bas ──
+  // (menu, réseaux, titre, puis chaque bloc : question de FAQ, champ de Contact…) — Tom, 20/11.
+  // L'animation part quand l'écran de chargement s'en va (sinon elle se jouerait dessous, sans être vue).
+  {
+    const accueil = document.body.classList.contains('work');
+    const sel = accueil
+      ? 'nav, .top-reseaux, .hero .baseline, .hero .cue'      // accueil : l'ouverture (le logo et les pièces arrivent avec la 3D)
+      : 'nav, .top-reseaux, .p-head, main .faq-head, main .faq-group > *, main .form > *, main > section > *, main > *:not(section):not(.faq-group):not(form):not(script), .site-foot';
+    const els = [...document.querySelectorAll(sel)].filter((el, i, a) => !a.some(o => o !== el && o.contains(el)));
+    const vus = [];
+    for (const el of els) {
+      const r = el.getBoundingClientRect();
+      if (!r.height || getComputedStyle(el).display === 'none') continue;
+      if (r.top > innerHeight * 1.3) continue;                          // plus bas que l'écran : affiché tel quel
+      el.style.setProperty('--i', Math.min(vus.length, 14)); el.classList.add('entree-attente'); vus.push(el);
+    }
+    let parti = false;
+    const go = () => { if (parti) return; parti = true; for (const el of vus) el.classList.replace('entree-attente', 'entree'); };
+    const ld = document.getElementById('loading');
+    if (!ld || getComputedStyle(ld).display === 'none' || /done/.test(ld.className)) go();
+    else {
+      const mo = new MutationObserver(() => { if (!ld.isConnected || /done/.test(ld.className)) { mo.disconnect(); go(); } });
+      mo.observe(ld, { attributes: true, attributeFilter: ['class'] }); mo.observe(document.body, { childList: true });
+      setTimeout(go, 9500);                                              // filet de sécurité
+    }
+  }
+
+  // survol d'un lien de projet : la page est préchargée, l'aperçu dans l'étoile s'affiche aussitôt au clic
+  const pre = new Set();
+  document.addEventListener('pointerover', e => {
+    const a = e.target.closest?.('a[href]'); if (!a) return;
+    const slug = new URL(a.href, location.href).pathname.split('/').pop().replace(/\.html$/, '');
+    if (!SLUGS.includes(slug) || pre.has(slug)) return;
+    pre.add(slug); const l = document.createElement('link'); l.rel = 'prefetch'; l.href = slug + '.html'; document.head.appendChild(l);
+  }, { passive: true });
+  document.addEventListener('pointerdown', e => {
+    if (!TRAVERSEE || e.pointerType === 'mouse' || touch) return;
+    const a = e.target.closest?.('a[href]'); if (!a) return;
+    const u = new URL(a.href, location.href), slug = u.pathname.split('/').pop().replace(/\.html$/, '');
+    if (u.origin === location.origin && SLUGS.includes(slug)) preview(u.href);
+  }, { passive: true });
+  let dwell;
+  document.addEventListener('pointerover', e => {
+    if (!TRAVERSEE || touch || e.pointerType !== 'mouse') return;
+    const a = e.target.closest?.('a[href]'); clearTimeout(dwell); if (!a) return;
+    const u = new URL(a.href, location.href), slug = u.pathname.split('/').pop().replace(/\.html$/, '');
+    if (u.origin !== location.origin || !SLUGS.includes(slug)) return;
+    dwell = setTimeout(() => preview(u.href), 150);   // la page est déjà prête quand on clique
+  }, { passive: true });
+
+  // clics vers une page projet (liste, bande de photos, « projet suivant »…)
+  document.addEventListener('click', e => {
+    if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const a = e.target.closest('a[href]');
+    if (!a || a.target === '_blank') return;
+    const u = new URL(a.href, location.href);
+    const slug = u.pathname.split('/').pop().replace(/\.html$/, '');
+    if (u.origin !== location.origin || !SLUGS.includes(slug) || u.hash) return;
+    e.preventDefault(); warpTo(u.href);
+  });
+
+  // arrivée sur une page projet après une transition : le chrome se replie jusqu'au médaillon
+  let arrived = false;
+  try { arrived = sessionStorage.getItem(KEY) === '1'; sessionStorage.removeItem(KEY); } catch {}
+  const root = document.documentElement;
+  if (false) {   // ancienne arrivée par image (téléphone), remplacée par le logo 3D   // ordinateur : la page s'affiche directement
+    const { wrap, im } = layer(), base = 400;
+    im.style.width = base + 'px'; im.style.transformOrigin = `${OX * 100}% ${OY * 100}%`;
+    im.style.transform = pose(coverW(), innerWidth / 2, innerHeight / 2, 0, base);
+    root.classList.add('warp-in');
+    let started = false;
+    const start = () => { if (started) return; started = true; requestAnimationFrame(() => {
+      root.classList.remove('warp-cover', 'warp-in');              // la nouvelle page apparaît… dans l'étoile
+      im.animate([
+        { transform: pose(coverW(), innerWidth / 2, innerHeight / 2, 0, base) },
+        { transform: pose(throughW(), innerWidth / 2, innerHeight / 2, 0, base) },
+      ], { duration: 800, easing: 'cubic-bezier(.55,0,.85,.35)', fill: 'forwards' }).onfinish = () => wrap.remove();
+    }); };
+    im.decode().then(start, start);                                 // l'image doit être prête avant de découvrir l'écran
+    setTimeout(start, 900);                                         // jamais bloqué sous le chrome si l'image tarde
+    setTimeout(() => { wrap.remove(); root.classList.remove('warp-in', 'warp-cover'); }, 3500);   // filet de sécurité
+  } else root.classList.remove('warp-in', 'warp-cover');
+  // retour arrière : la page revient du cache telle qu'on l'a quittée (chrome plein écran) → on nettoie
+  addEventListener('pageshow', e => {
+    if (!e.persisted) return;
+    document.querySelectorAll('.warp, .warp-peek').forEach(w => w.remove()); peekEl = null;
+    const st = document.getElementById('stage'); if (st) { st.style.visibility = ''; st.style.transform = ''; }
+    root.classList.remove('warping', 'warp-in', 'warp-cover');
+  });
+})();
+</script>
+<script src="retro.js?v=b1886e77"></script>
+</body>
+</html>
