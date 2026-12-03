@@ -20,7 +20,7 @@ h3 { font-family: "VG5000", "Courier New", monospace; font-weight: normal; font-
 <script language="JavaScript" type="text/javascript">
 <!--
 // survol des boutons du menu (images préchargées)
-var noms = new Array("work", "about", "contact", "faq");
+var noms = new Array("work", "about", "contact", "faq", "livre");
 if (document.images) {
   for (var i = 0; i < noms.length; i++) { var p = new Image(); p.src = "images/bouton-" + noms[i] + "-survol.gif"; }
 }
@@ -42,14 +42,15 @@ function survol(n, s) {
   </td>
   <td bgcolor="#000000" align="right" valign="middle" width="214"><a href="tel:+33983628404"><img src="images/hotline-petit.gif" width="200" height="52" border="0" alt="Hotline : 09 83 62 84 04"></a>&nbsp;&nbsp;</td>
 </tr>
-<tr><td colspan="3" bgcolor="#FF00CC"><font class="vg" color="#FFFF00" size="2"><marquee scrollamount="3" scrolldelay="70">3D PRINT &nbsp;*&nbsp; ELECTRONIC &nbsp;*&nbsp; PAINTING &nbsp;*&nbsp; METAL FINISHING &nbsp;*&nbsp; ELECTROPLATING &nbsp;*&nbsp; 3D PRINT &nbsp;*&nbsp; ELECTRONIC &nbsp;*&nbsp; PAINTING &nbsp;*&nbsp; METAL FINISHING &nbsp;*&nbsp; ELECTROPLATING</marquee></font></td></tr>
+<tr><td colspan="3" bgcolor="#000080"><font class="vg" color="#FFFF00" size="2"><marquee scrollamount="3" scrolldelay="70">3D PRINT &nbsp;*&nbsp; ELECTRONIC &nbsp;*&nbsp; PAINTING &nbsp;*&nbsp; METAL FINISHING &nbsp;*&nbsp; ELECTROPLATING &nbsp;*&nbsp; 3D PRINT &nbsp;*&nbsp; ELECTRONIC &nbsp;*&nbsp; PAINTING &nbsp;*&nbsp; METAL FINISHING &nbsp;*&nbsp; ELECTROPLATING</marquee></font></td></tr>
 <tr>
   <td width="160" valign="top" bgcolor="#C0C0C0" align="center">
     <br>
 <a href="accueil.html" onmouseover="return survol('work', 1)" onmouseout="return survol('work', 0)"><img name="work" src="images/bouton-work.gif" width="140" height="28" border="0" alt="WORK"></a><br>
 <a href="about.html" onmouseover="return survol('about', 1)" onmouseout="return survol('about', 0)"><img name="about" src="images/bouton-about.gif" width="140" height="28" border="0" alt="ABOUT"></a><br>
 <a href="contact.html" onmouseover="return survol('contact', 1)" onmouseout="return survol('contact', 0)"><img name="contact" src="images/bouton-contact.gif" width="140" height="28" border="0" alt="CONTACT"></a><br>
-<a href="faq.html" onmouseover="return survol('faq', 1)" onmouseout="return survol('faq', 0)"><img name="faq" src="images/bouton-faq.gif" width="140" height="28" border="0" alt="FAQ"></a>
+<a href="faq.html" onmouseover="return survol('faq', 1)" onmouseout="return survol('faq', 0)"><img name="faq" src="images/bouton-faq.gif" width="140" height="28" border="0" alt="FAQ"></a><br>
+<a href="livre-dor.html" onmouseover="return survol('livre', 1)" onmouseout="return survol('livre', 0)"><img name="livre" src="images/bouton-livre.gif" width="140" height="28" border="0" alt="LIVRE D'OR"></a>
     <br><br>
     <font face="Arial, Helvetica" size="1"><b><font color="#CC0000">SUIVRE L'ATELIER</font></b><br>
 <a href="https://www.instagram.com/3dprint_by_fize/" target="_blank">Instagram</a><br>
@@ -92,8 +93,22 @@ document.write("Nous sommes le<br>" + j[d.getDay()] + " " + d.getDate() + " " + 
 </tr>
 <tr><td colspan="3" align="center">
   <img src="images/barre.gif" width="560" height="6" alt=""><br>
-  <font size="2">[ <a href="accueil.html">Work</a> | <a href="about.html">About</a> | <a href="contact.html">Contact</a> | <a href="faq.html">FAQ</a> ]</font><br>
+  <font size="2">[ <a href="accueil.html">Work</a> | <a href="about.html">About</a> | <a href="contact.html">Contact</a> | <a href="faq.html">FAQ</a> | <a href="livre-dor.html">Livre d'or</a> ]</font><br>
   <font size="1">[ <a href="mentions-legales.html">Mentions l&eacute;gales</a> | <a href="confidentialite.html">Confidentialit&eacute;</a> | <a href="cgv.html">CGV</a> ]</font>
+  <p><font face="Arial, Helvetica" size="2"><script language="JavaScript" type="text/javascript">
+<!--
+// compteur de visites tenu par le navigateur du visiteur : une visite = une session
+var n = 1;
+try {
+  n = parseInt(localStorage.getItem("fize98-visites") || "0", 10);
+  if (!sessionStorage.getItem("fize98-vu")) { n = n + 1; localStorage.setItem("fize98-visites", n); sessionStorage.setItem("fize98-vu", "1"); }
+} catch (e) {}
+var c = ("000000" + n).slice(-6);
+document.write("Vous &ecirc;tes venu ");
+for (var i = 0; i < c.length; i++) document.write('<img src="images/chiffre-' + c.charAt(i) + '.gif" width="14" height="20" alt="' + c.charAt(i) + '" align="absmiddle">');
+document.write(" fois sur ce site !");
+//-->
+</script></font></p>
   <p><img src="images/badge-fizelab.gif" width="88" height="31" border="0" alt=""> <img src="images/badge-3d.gif" width="88" height="31" border="0" alt=""> <img src="images/badge-main.gif" width="88" height="31" border="0" alt=""> <img src="images/badge-800.gif" width="88" height="31" border="0" alt=""></p>
   <font face="Arial, Helvetica" size="1">&copy; 2026 Fize LAB &middot; 63 bis rue Ramey, 75018 Paris &middot; Tous droits r&eacute;serv&eacute;s.<br>
   Derni&egrave;re mise &agrave; jour : 3 décembre 2026 &middot; Webmaster : <a href="mailto:contact@fizelab.com">contact@fizelab.com</a><br>
