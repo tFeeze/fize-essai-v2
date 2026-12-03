@@ -203,40 +203,39 @@
       const e = Math.pow(dx ** 4 + dy ** 4, .25) + (fbm(i * .3 + graine, j * .3) - .5) * (mob ? .45 : .32);
       if (e < 1) continue;                                               // le trou
       if (e < 1.14 && alea(i, j) > (e - 1) / .14 + .15) continue;        // bord du trou : carreaux épars, comme le damier
-      tuiles.push({ X, Y, e, n: fbm(i * .18 - graine, j * .18 + 7.3), r: alea(j, i), ph: e * 2.4 + fbm(i * .2, j * .2 + graine) * 2.5 }); emax = Math.max(emax, e);
+      tuiles.push({ X, Y, e, epars: e < 1.14, n: fbm(i * .18 - graine, j * .18 + 7.3), r: alea(j, i), ph: e * 2.4 + fbm(i * .2, j * .2 + graine) * 2.5 }); emax = Math.max(emax, e);
     }
-    // carreaux frontière (touchent le blanc) : ils respirent fort, le bord du trou bouge ; le rang suivant un peu moins
+    // lisière (un voisin manque, comme sur l'accueil) : ces carreaux respireront lentement en opacité
     const pris = new Set(tuiles.map(t => t.X / CASE + ',' + t.Y / CASE));
-    const blanc = (i, j) => i >= 0 && j >= 0 && i < nx && j < ny && !pris.has(i + ',' + j);
-    const voisins = (i, j, f) => { for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) if ((a || b) && f(i + a, j + b)) return true; return false; };
-    const front = new Set();
-    for (const t of tuiles) { const i = t.X / CASE, j = t.Y / CASE; if (voisins(i, j, blanc)) { t.f = 1; front.add(i + ',' + j); } }
-    for (const t of tuiles) { const i = t.X / CASE, j = t.Y / CASE; if (!t.f) t.f = voisins(i, j, (a, b) => front.has(a + ',' + b)) ? 2 : 0; }
-    // des bords de l'écran vers le trou
-    for (const t of tuiles) t.d = (Math.max(0, emax - t.e) / Math.max(.01, emax - 1)) * 1000 + t.n * 320 + t.r * 110;
+    for (const t of tuiles) { const i = t.X / CASE, j = t.Y / CASE;
+      t.lisiere = [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([a, b]) => { const u = i + a, v = j + b; return u >= 0 && v >= 0 && u < nx && v < ny && !pris.has(u + ',' + v); });
+      t.vit = .2 + Math.random() * .3; t.ph = Math.random() * 6.28; t.duree = 300 + Math.random() * 260; }
+    // des bords de l'écran vers le trou, en coulées
+    for (const t of tuiles) t.d = (Math.max(0, emax - t.e) / Math.max(.01, emax - 1)) * 1000 + t.n * 520 + t.r * 70;
   }
   const encre = () => {                                                  // noir sur fond clair ; clair sur fond sombre
     const bg = getComputedStyle(document.body).backgroundColor.match(/\d+/g) || [255, 255, 255];
     return (+bg[0] + +bg[1] + +bg[2]) / 3 < 128 ? getComputedStyle(document.body).color : '#000';
   };
-  // après l'arrivée, les carreaux respirent (ils rétrécissent et regonflent en vague lente, depuis le trou) :
-  // entre eux, la grille des joints, presque noire (Tom, 03/12)
-  const calme = matchMedia('(prefers-reduced-motion: reduce)').matches, RESP = 3600;
-  const AMP = [[.935, .035], [.62, .36], [.83, .14]];                 // [milieu, amplitude] : fond, frontière, rang suivant
-  const souffle = (c, now) => { const [m, a] = AMP[c.f || 0]; return calme ? m + a * .5 : m + a * Math.sin(now / RESP * 2 * Math.PI - c.ph); };
+  // même animation que les photos des modèles 3D de l'accueil (logo3d.js, grilleDessine) : chaque carreau naît rond,
+  // grandit en rebondissant et finit carré ; la lisière respire ensuite lentement en opacité (12 à 30 s), chaque
+  // carreau à son rythme. Entre les carreaux, les joints de la trame, presque noirs (Tom, 03/12)
+  const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const rebond = t => { const c = 1.9; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); };   // ease-out-back
   let visible = true, boucle = false;
   function dessine(now) {
-    const t = t0 ? now - t0 : 1e9, D = 230, ink = encre();
-    g.clearRect(0, 0, W, H);
+    const ink = encre(), ts = now / 1000;
+    g.clearRect(0, 0, W, H); g.fillStyle = ink;
     for (const c of tuiles) {
-      const p = (t - c.d) / D;
-      if (p <= 0) continue;
-      if (p >= .5 && c.f !== 1) { g.globalAlpha = .93; g.fillStyle = ink; g.fillRect(c.X, c.Y, CASE, CASE); g.globalAlpha = 1; }   // le joint
-      const b = souffle(c, now);
-      const k = p >= 1 ? b : p < .5 ? 1.15 * (p / .5) : 1.15 + (b - 1.15) * ((p - .5) / .5);   // 0 → 1,15 → souffle (le « pop » du Reel)
-      const s = CASE * k; g.fillStyle = ink;
-      g.fillRect(c.X + CASE / 2 - s / 2, c.Y + CASE / 2 - s / 2, s, s);
+      const t = t0 ? Math.min(1, Math.max(0, (now - t0 - c.d) / c.duree)) : 1;
+      if (t <= 0) continue;
+      const resp = (c.lisiere || c.epars) && !calme ? .3 + .7 * (.5 + .5 * Math.sin(ts * c.vit + c.ph)) : 1;
+      if (!c.lisiere && !c.epars) { g.globalAlpha = Math.min(1, t * 1.6) * .93; g.fillRect(c.X, c.Y, CASE, CASE); }   // le joint
+      g.globalAlpha = Math.min(1, t * 1.6) * resp;
+      const k = Math.max(0, rebond(t)), full = CASE - 1, w = full * (.15 + .85 * k), o = (full - w) / 2;
+      g.beginPath(); g.roundRect(c.X + 1 + o, c.Y + 1 + o, w, w, (w / 2) * Math.pow(1 - t, 1.5)); g.fill();   // naît rond, finit carré
     }
+    g.globalAlpha = 1;
   }
   function tourne(now) {
     if (!visible || document.hidden || calme) { boucle = false; return; }
