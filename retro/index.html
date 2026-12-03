@@ -31,7 +31,7 @@ function survol(n, s) {
 //-->
 </script>
 </head>
-<body bgcolor="#000000" text="#FFFFFF" link="#FFFFFF" vlink="#C0C0C0" alink="#FFFF00">
+<body bgcolor="#000000" background="images/grille.gif" text="#FFFFFF" link="#FFFF00" vlink="#FFFF00" alink="#FF0000">
 <bgsound src="musique/fizelab.mid" loop="infinite">
 <audio id="musique" src="musique/fizelab.mp3" loop preload="auto"></audio>
 <script language="JavaScript" type="text/javascript">
@@ -60,28 +60,32 @@ function survol(n, s) {
 //-->
 </script>
 <center>
-<br><br><br><br>
-<table border="0" cellspacing="0" cellpadding="0"><tr>
-  <td valign="bottom" align="center"><img src="images/imprimante-fdm-noir.gif" width="128" height="128" alt="Imprimante 3D"><br><font class="vg" size="1" color="#C0C0C0">FILAMENT</font></td>
-  <td width="24">&nbsp;</td>
-  <td valign="middle"><a href="accueil.html"><img src="images/logo-tournant.gif" width="400" height="212" border="0" alt="Fize LAB"></a></td>
-  <td width="24">&nbsp;</td>
-  <td valign="bottom" align="center"><img src="images/imprimante-resine-noir.gif" width="112" height="144" alt="Imprimante r&eacute;sine"><br><font class="vg" size="1" color="#C0C0C0">RESINE</font></td>
-</tr></table>
+<br>
+<div style="position: relative; width: 780px; height: 340px;">
+<img src="images/console.gif" width="780" height="340" border="0" usemap="#console" alt="Fize LAB - Laboratoire creatif">
+<a href="accueil.html" style="position: absolute; left: 265px; top: 105px;"><img src="images/logo-tournant-ecran.gif" width="250" height="133" border="0" alt="Entrer"></a>
+</div>
+<map name="console">
+<area shape="rect" coords="238,104,542,238" href="accueil.html" alt="Entrer" title="Entrer">
+<area shape="circle" coords="210,294,88" href="accueil.html" alt="ENTRER" title="ENTRER">
+<area shape="rect" coords="300,46,480,74" href="buste.html" alt="Quoi de neuf ?" title="Quoi de neuf ?">
+<area shape="rect" coords="42,100,214,246" href="accueil.html#work" alt="Nos realisations" title="Nos realisations">
+<area shape="rect" coords="574,104,738,142" href="tel:+33983628404" alt="Hotline 09 83 62 84 04" title="Hotline 09 83 62 84 04">
+<area shape="rect" coords="574,150,738,188" href="javascript:musiqueLecture()" alt="Musique MIDI" title="Musique MIDI">
+<area shape="rect" coords="312,276,610,318" href="accueil.html" alt="Route lente" title="Route lente">
+<area shape="circle" coords="640,296,30" href="accueil.html" alt="Route lente" title="Route lente">
+</map>
+<br>
+<font face="Times New Roman, Times, serif" size="5"><b>Si vous avez une carte son - <a href="#" onclick="return musiqueLecture()"><u>CLIQUEZ ICI</u></a></b></font>
 <br><br>
-<font class="vg" size="6">LABORATOIRE CREATIF</font><br>
-<font class="vg" size="3" color="#00FFFF">IMPRESSION 3D &nbsp;-&nbsp; PARIS 18E</font>
+<font face="Times New Roman, Times, serif" size="5"><b>Un projet ? Hotline : <a href="tel:+33983628404"><u>09 83 62 84 04</u></a></b></font>
 <br><br>
-<a href="tel:+33983628404"><img src="images/hotline.gif" width="460" height="104" border="0" alt="Hotline : 09 83 62 84 04"></a>
-<br><br>
-<a href="accueil.html" onmouseover="return survol('entrer', 1)" onmouseout="return survol('entrer', 0)"><img name="entrer" src="images/bouton-entrer.gif" width="180" height="36" border="0" alt="ENTRER"></a>
-<br><br>
-<font class="vg blink" size="2" color="#FFFF00">&gt;&gt; CLIQUEZ POUR ENTRER &lt;&lt;</font>
-<br><br><br><br>
-<font face="Arial, Helvetica" size="1" color="#808080">Ce site est optimis&eacute; pour une r&eacute;solution de 800 x 600 en 256 couleurs.<br>
-Netscape Navigator 4 / Internet Explorer 5 recommand&eacute;s.<br>
-&#9835; Ce site contient de la musique (<a href="musique/fizelab.mid">fizelab.mid</a>) &middot; <a href="#" onclick="return musiqueStop()">couper le son</a><br><br>
+<table bgcolor="#000000" cellpadding="6" border="0"><tr><td align="center">
+<font face="Arial, Helvetica" size="1" color="#C0C0C0">Ce site est optimis&eacute; pour une r&eacute;solution de 800 x 600 en 256 couleurs &middot; Netscape Navigator 4 / Internet Explorer 5.<br>
+&#9835; Musique : <a href="musique/fizelab.mid">fizelab.mid</a> (4 Ko) &middot; <a href="#" onclick="return musiqueStop()">couper le son</a>
+&middot; Vous venez de 2026 ? <a href="../flab/index.html">Version moderne du site</a><br>
 &copy; 2026 Fize LAB - Paris 18e</font>
+</td></tr></table>
 </center>
 </body>
 </html>
