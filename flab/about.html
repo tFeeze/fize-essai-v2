@@ -161,7 +161,7 @@
   const bruit = (x, y) => { const X = Math.floor(x), Y = Math.floor(y), fx = x - X, fy = y - Y, u = fx * fx * (3 - 2 * fx), v = fy * fy * (3 - 2 * fy);
     return (h(X, Y) * (1 - u) + h(X + 1, Y) * u) * (1 - v) + (h(X, Y + 1) * (1 - u) + h(X + 1, Y + 1) * u) * v; };
   const fbm = (x, y) => bruit(x, y) * .6 + bruit(x * 2.1, y * 2.1) * .28 + bruit(x * 4.3, y * 4.3) * .12;
-  let tuiles = [], W = 0, H = 0, t0 = 0, anim = false;
+  let tuiles = [], W = 0, H = 0, t0 = 0;
   const graine = Math.random() * 100;
   const alea = (i, j) => h(i + graine, j - graine);
 
@@ -203,7 +203,7 @@
       const e = Math.pow(dx ** 4 + dy ** 4, .25) + (fbm(i * .3 + graine, j * .3) - .5) * (mob ? .45 : .32);
       if (e < 1) continue;                                               // le trou
       if (e < 1.14 && alea(i, j) > (e - 1) / .14 + .15) continue;        // bord du trou : carreaux épars, comme le damier
-      tuiles.push({ X, Y, e, n: fbm(i * .18 - graine, j * .18 + 7.3), r: alea(j, i) }); emax = Math.max(emax, e);
+      tuiles.push({ X, Y, e, n: fbm(i * .18 - graine, j * .18 + 7.3), r: alea(j, i), ph: e * 2.4 + fbm(i * .2, j * .2 + graine) * 2.5 }); emax = Math.max(emax, e);
     }
     // des bords de l'écran vers le trou
     for (const t of tuiles) t.d = (Math.max(0, emax - t.e) / Math.max(.01, emax - 1)) * 1000 + t.n * 320 + t.r * 110;
@@ -212,26 +212,37 @@
     const bg = getComputedStyle(document.body).backgroundColor.match(/\d+/g) || [255, 255, 255];
     return (+bg[0] + +bg[1] + +bg[2]) / 3 < 128 ? getComputedStyle(document.body).color : '#000';
   };
+  // après l'arrivée, les carreaux respirent (ils rétrécissent et regonflent en vague lente, depuis le trou) :
+  // entre eux, la grille des joints, presque noire (Tom, 03/12)
+  const calme = matchMedia('(prefers-reduced-motion: reduce)').matches, RESP = 3600;
+  const souffle = (c, now) => calme ? .95 : .935 + .035 * Math.sin(now / RESP * 2 * Math.PI - c.ph);
+  let visible = true, boucle = false;
   function dessine(now) {
-    const t = anim ? now - t0 : 1e9, D = 230;
-    g.clearRect(0, 0, W, H); g.fillStyle = encre();
-    let reste = false;
+    const t = t0 ? now - t0 : 1e9, D = 230, ink = encre();
+    g.clearRect(0, 0, W, H);
     for (const c of tuiles) {
       const p = (t - c.d) / D;
-      if (p <= 0) { reste = true; continue; }
-      const k = p >= 1 ? 1 : p < .5 ? 1.15 * (p / .5) : 1.15 - .15 * ((p - .5) / .5);   // 0 → 1,15 → 1 (le « pop » du Reel)
-      if (p < 1) reste = true;
-      const s = (CASE + 1) * k;
+      if (p <= 0) continue;
+      if (p >= .5) { g.globalAlpha = .93; g.fillStyle = ink; g.fillRect(c.X, c.Y, CASE, CASE); g.globalAlpha = 1; }   // le joint
+      const b = souffle(c, now);
+      const k = p >= 1 ? b : p < .5 ? 1.15 * (p / .5) : 1.15 + (b - 1.15) * ((p - .5) / .5);   // 0 → 1,15 → souffle (le « pop » du Reel)
+      const s = CASE * k; g.fillStyle = ink;
       g.fillRect(c.X + CASE / 2 - s / 2, c.Y + CASE / 2 - s / 2, s, s);
     }
-    if (reste && anim) requestAnimationFrame(dessine); else anim = false;
   }
+  function tourne(now) {
+    if (!visible || document.hidden || calme) { boucle = false; return; }
+    dessine(now); requestAnimationFrame(tourne);
+  }
+  const relance = () => { if (!boucle && visible && !document.hidden && !calme && lance) { boucle = true; requestAnimationFrame(tourne); } };
+  new IntersectionObserver(es => { visible = es[0].isIntersecting; relance(); }).observe(cv);
+  document.addEventListener('visibilitychange', relance);
   let lance = false;
   function lancer() {
     if (lance) return; lance = true;
     const go = () => { calcule();
-      if (matchMedia('(prefers-reduced-motion: reduce)').matches) { dessine(0); return; }
-      anim = true; t0 = performance.now(); requestAnimationFrame(dessine); };
+      if (calme) { dessine(performance.now()); return; }
+      t0 = performance.now(); relance(); };
     (document.fonts ? document.fonts.ready : Promise.resolve()).then(go, go);
   }
   poseLogo();
@@ -243,7 +254,7 @@
     mo.observe(ld, { attributes: true, attributeFilter: ['class'] }); mo.observe(document.body, { childList: true });
     setTimeout(lancer, 9500);
   }
-  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (!lance) { poseLogo(); return; } calcule(); if (!anim) dessine(0); }, 120); });
+  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (!lance) { poseLogo(); return; } calcule(); dessine(performance.now()); }, 120); });
 })();
 </script>
 
