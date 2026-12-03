@@ -1,0 +1,68 @@
+
+body { margin: 0; background: #ececec url(img/rayures.png); font: 12px/1.6 "Lucida Grande", Verdana, Arial, sans-serif; color: #333; }
+a { color: #ff6600; text-decoration: none; } a:hover { text-decoration: underline; }
+#page { width: 920px; margin: 18px auto; background: #fff; border-radius: 10px; box-shadow: 0 0 18px rgba(0,0,0,.25); overflow: hidden; }
+#tete { position: relative; height: 150px; background: linear-gradient(#3a3a3a, #111 50%, #000 51%, #161616); }
+#tete .logo { position: absolute; left: 28px; top: 18px; }
+#beta { position: absolute; left: 196px; top: 20px; background: linear-gradient(#ff8a1f, #e65c00); color: #fff; font: bold 11px Verdana, sans-serif;
+  padding: 2px 9px; border-radius: 3px; transform: rotate(14deg); box-shadow: 0 2px 4px rgba(0,0,0,.5); letter-spacing: 1px; }
+#tete .slogan { position: absolute; left: 300px; top: 52px; color: #fff; font: bold 26px/1 "Trebuchet MS", Arial, sans-serif; letter-spacing: -1px; }
+#tete .slogan small { display: block; color: #999; font: 12px "Lucida Grande", Verdana, sans-serif; letter-spacing: 0; margin-top: 8px; }
+#tete .hotline { position: absolute; right: 24px; top: 34px; text-align: center; color: #fff; padding: 10px 18px; border-radius: 22px;
+  background: linear-gradient(#ff9a3c, #ff6600 50%, #e05500 51%, #ff7a1a); box-shadow: inset 0 1px 0 rgba(255,255,255,.5), 0 2px 6px rgba(0,0,0,.6);
+  font: bold 11px Verdana, sans-serif; text-transform: uppercase; }
+#tete .hotline b { display: block; font: bold 22px "Trebuchet MS", Arial, sans-serif; letter-spacing: -.5px; text-transform: none; }
+#tete .hotline:hover { text-decoration: none; filter: brightness(1.08); }
+#onglets { background: linear-gradient(#1a1a1a, #000); padding: 0 20px; height: 38px; border-bottom: 4px solid #ff6600; }
+#onglets a { float: left; margin: 8px 4px 0 0; padding: 0 18px; height: 30px; line-height: 30px; border-radius: 8px 8px 0 0;
+  background: linear-gradient(#5c5c5c, #3a3a3a 50%, #2c2c2c 51%, #3a3a3a); color: #ddd; font: bold 12px "Trebuchet MS", Arial, sans-serif; text-decoration: none; }
+#onglets a:hover { background: linear-gradient(#787878, #555 50%, #444 51%, #555); color: #fff; }
+#onglets a.actif { background: linear-gradient(#ffa040, #ff6600 50%, #f05a00 51%, #ff6600); color: #fff; }
+#corps { padding: 24px 28px 10px; overflow: hidden; }
+#principal { float: left; width: 596px; } #cote { float: right; width: 256px; }
+h1 { font: bold 28px/1.1 "Trebuchet MS", Arial, sans-serif; letter-spacing: -1.5px; color: #222; margin: 0 0 12px; }
+h2 { font: bold 17px "Trebuchet MS", Arial, sans-serif; letter-spacing: -.5px; color: #ff6600; margin: 22px 0 8px; }
+.fil { font-size: 11px; color: #999; margin-bottom: 8px; }
+.boite { border: 1px solid #ddd; border-radius: 8px; margin-bottom: 16px; overflow: hidden; background: #fafafa; }
+.boite h3 { margin: 0; padding: 7px 12px; font: bold 13px "Trebuchet MS", Arial, sans-serif; color: #fff; background: linear-gradient(#666, #3c3c3c 50%, #2e2e2e 51%, #444); }
+.boite .in { padding: 10px 12px; }
+.tel-gros { display: block; font: bold 24px "Trebuchet MS", Arial, sans-serif; color: #222; letter-spacing: -1px; }
+.nuage a { margin-right: 6px; line-height: 1.9; white-space: nowrap; } .nuage a.on { background: #ff6600; color: #fff; padding: 1px 4px; border-radius: 3px; }
+.bouton { display: inline-block; padding: 6px 16px; border-radius: 14px; color: #fff !important; font: bold 12px "Trebuchet MS", Arial, sans-serif; text-decoration: none !important;
+  background: linear-gradient(#9dd65a, #77b72e 50%, #66a61e 51%, #7cc034); box-shadow: inset 0 1px 0 rgba(255,255,255,.5), 0 1px 3px rgba(0,0,0,.3); border: 1px solid #5a8f1e; }
+.bouton:hover { filter: brightness(1.08); } .bouton.gris { background: linear-gradient(#aaa, #888 50%, #777 51%, #8a8a8a); border-color: #666; }
+.bouton.noir { background: linear-gradient(#555, #222 50%, #000 51%, #222); border-color: #000; }
+#une { position: relative; height: 300px; border-radius: 8px; overflow: hidden; margin-bottom: 8px; background: #000; }
+#une a.diapo { position: absolute; inset: 0; opacity: 0; transition: opacity 1s; } #une a.diapo.on { opacity: 1; z-index: 1; }
+#une img { width: 596px; height: 300px; object-fit: cover; display: block; }
+#une span { position: absolute; left: 0; right: 0; bottom: 0; padding: 10px 14px; background: rgba(0,0,0,.65); color: #fff; font: bold 18px "Trebuchet MS", Arial, sans-serif; letter-spacing: -.5px; }
+#une span em { float: right; font: 11px Verdana, sans-serif; color: #ff9a3c; margin-top: 5px; }
+#puces { text-align: right; margin-bottom: 10px; } #puces i { display: inline-block; width: 9px; height: 9px; border-radius: 5px; background: #ccc; margin-left: 4px; cursor: pointer; }
+#puces i.on { background: #ff6600; }
+.grille { overflow: hidden; margin: 0 -8px; }
+.grille .p { float: left; width: 168px; margin: 0 8px 14px; position: relative; }
+.grille .p img.v { display: block; border: 0; } .grille .p .t { display: block; font: bold 13px/1.2 "Trebuchet MS", Arial, sans-serif; color: #222; margin-top: -24px; position: relative; }
+.grille .p small { color: #999; font-size: 10px; } .grille .p img.neuf { position: absolute; right: -14px; top: -16px; }
+.fiche td { padding: 4px 6px; border-bottom: 1px dotted #ccc; vertical-align: top; } .fiche td.k { color: #999; white-space: nowrap; }
+.hero { border-radius: 8px; display: block; margin-bottom: 4px; box-shadow: 0 2px 8px rgba(0,0,0,.25); }
+.intro { font: bold 17px/1.35 "Trebuchet MS", Arial, sans-serif; color: #222; letter-spacing: -.3px; }
+.galerie a { float: left; margin: 0 10px 10px 0; } .galerie img { border-radius: 6px; border: 3px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.35); display: block; }
+.galerie a:hover img { border-color: #ff6600; } .net { clear: both; }
+.suite { overflow: hidden; border-top: 1px solid #eee; margin-top: 18px; padding-top: 12px; } .suite .d { float: right; }
+.faq dt { margin-top: 6px; } .faq dt a { display: block; padding: 7px 10px 7px 26px; background: #f3f3f3 linear-gradient(#fff, #eee); border: 1px solid #ddd; border-radius: 6px;
+  color: #333; font: bold 13px "Trebuchet MS", Arial, sans-serif; position: relative; }
+.faq dt a:before { content: "+"; position: absolute; left: 10px; color: #ff6600; } .faq dt.ouvert a:before { content: "–"; }
+.faq dd { margin: 0; overflow: hidden; max-height: 0; transition: max-height .5s ease; } .faq dd div { padding: 8px 12px 4px; } .faq dt.ouvert + dd { max-height: 400px; }
+form.contact label { display: block; font-weight: bold; margin-top: 8px; } form.contact input.t, form.contact textarea { width: 360px; padding: 5px; border: 1px solid #bbb; border-radius: 4px;
+  font: 12px "Lucida Grande", Verdana, sans-serif; background: #fff linear-gradient(#f3f3f3, #fff 8px); }
+form.contact input.t:focus, form.contact textarea:focus { border-color: #ff6600; background: #fffbe6; outline: 0; }
+#pied { clear: both; background: #222; color: #888; font-size: 11px; padding: 16px 28px; text-align: center; }
+#pied a { color: #bbb; } #pied .badges img { margin: 8px 2px 4px; vertical-align: middle; } #pied .temps { margin-top: 10px; }
+#lb-voile { position: fixed; inset: 0; background: rgba(0,0,0,.82); z-index: 50; display: none; }
+#lb { position: fixed; left: 50%; top: 40px; transform: translateX(-50%); background: #fff; padding: 10px 10px 6px; border-radius: 6px; z-index: 51; display: none; text-align: left; }
+#lb img.g { display: block; max-width: 86vw; max-height: 76vh; } #lb .bas { overflow: hidden; padding: 8px 2px 2px; font-size: 11px; color: #666; }
+#lb .bas b { display: block; color: #222; font-size: 12px; } #lb .ferme { float: right; font: bold 11px Verdana, sans-serif; color: #666; margin-left: 14px; }
+#lb .nav { position: absolute; top: 10px; bottom: 50px; width: 40%; } #lb .nav.p { left: 10px; } #lb .nav.s { right: 10px; }
+#lb .nav:hover:after { position: absolute; top: 45%; padding: 6px 10px; background: rgba(0,0,0,.6); color: #fff; font: bold 13px Verdana, sans-serif; border-radius: 4px; }
+#lb .nav.p:hover:after { content: "« PRÉC."; left: 0; } #lb .nav.s:hover:after { content: "SUIV. »"; right: 0; }
+#lb .attente { position: absolute; left: 50%; top: 50%; margin: -16px; }
