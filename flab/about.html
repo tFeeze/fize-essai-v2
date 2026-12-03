@@ -205,6 +205,13 @@
       if (e < 1.14 && alea(i, j) > (e - 1) / .14 + .15) continue;        // bord du trou : carreaux épars, comme le damier
       tuiles.push({ X, Y, e, n: fbm(i * .18 - graine, j * .18 + 7.3), r: alea(j, i), ph: e * 2.4 + fbm(i * .2, j * .2 + graine) * 2.5 }); emax = Math.max(emax, e);
     }
+    // carreaux frontière (touchent le blanc) : ils respirent fort, le bord du trou bouge ; le rang suivant un peu moins
+    const pris = new Set(tuiles.map(t => t.X / CASE + ',' + t.Y / CASE));
+    const blanc = (i, j) => i >= 0 && j >= 0 && i < nx && j < ny && !pris.has(i + ',' + j);
+    const voisins = (i, j, f) => { for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) if ((a || b) && f(i + a, j + b)) return true; return false; };
+    const front = new Set();
+    for (const t of tuiles) { const i = t.X / CASE, j = t.Y / CASE; if (voisins(i, j, blanc)) { t.f = 1; front.add(i + ',' + j); } }
+    for (const t of tuiles) { const i = t.X / CASE, j = t.Y / CASE; if (!t.f) t.f = voisins(i, j, (a, b) => front.has(a + ',' + b)) ? 2 : 0; }
     // des bords de l'écran vers le trou
     for (const t of tuiles) t.d = (Math.max(0, emax - t.e) / Math.max(.01, emax - 1)) * 1000 + t.n * 320 + t.r * 110;
   }
@@ -215,7 +222,8 @@
   // après l'arrivée, les carreaux respirent (ils rétrécissent et regonflent en vague lente, depuis le trou) :
   // entre eux, la grille des joints, presque noire (Tom, 03/12)
   const calme = matchMedia('(prefers-reduced-motion: reduce)').matches, RESP = 3600;
-  const souffle = (c, now) => calme ? .95 : .935 + .035 * Math.sin(now / RESP * 2 * Math.PI - c.ph);
+  const AMP = [[.935, .035], [.62, .36], [.83, .14]];                 // [milieu, amplitude] : fond, frontière, rang suivant
+  const souffle = (c, now) => { const [m, a] = AMP[c.f || 0]; return calme ? m + a * .5 : m + a * Math.sin(now / RESP * 2 * Math.PI - c.ph); };
   let visible = true, boucle = false;
   function dessine(now) {
     const t = t0 ? now - t0 : 1e9, D = 230, ink = encre();
@@ -223,7 +231,7 @@
     for (const c of tuiles) {
       const p = (t - c.d) / D;
       if (p <= 0) continue;
-      if (p >= .5) { g.globalAlpha = .93; g.fillStyle = ink; g.fillRect(c.X, c.Y, CASE, CASE); g.globalAlpha = 1; }   // le joint
+      if (p >= .5 && c.f !== 1) { g.globalAlpha = .93; g.fillStyle = ink; g.fillRect(c.X, c.Y, CASE, CASE); g.globalAlpha = 1; }   // le joint
       const b = souffle(c, now);
       const k = p >= 1 ? b : p < .5 ? 1.15 * (p / .5) : 1.15 + (b - 1.15) * ((p - .5) / .5);   // 0 → 1,15 → souffle (le « pop » du Reel)
       const s = CASE * k; g.fillStyle = ink;
