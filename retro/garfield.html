@@ -32,6 +32,33 @@ function survol(n, s) {
 </script>
 </head>
 <body bgcolor="#C0C0C0" background="images/fond.gif" text="#000000" link="#0000EE" vlink="#551A8B" alink="#FF0000">
+<bgsound src="musique/fizelab.mid" loop="infinite">
+<audio id="musique" src="musique/fizelab.mp3" loop preload="auto"></audio>
+<script language="JavaScript" type="text/javascript">
+<!--
+// Musique de fond : démarre toute seule si le navigateur l'accepte, sinon au premier clic ou à la
+// première touche. Elle reprend où elle en était d'une page à l'autre ; « Stop » est retenu.
+(function () {
+  var a = document.getElementById("musique");
+  if (!a || !a.play) return;
+  a.volume = 0.5;
+  var lire = function (k, d) { try { return (k === "t" ? sessionStorage : localStorage).getItem("fize98-" + k) || d; } catch (e) { return d; } };
+  var ecrire = function (k, v) { try { (k === "t" ? sessionStorage : localStorage).setItem("fize98-" + k, v); } catch (e) {} };
+  var t = parseFloat(lire("t", "0"));
+  a.addEventListener("loadedmetadata", function () { if (t && a.duration) a.currentTime = t % a.duration; });
+  var etat = function () { var el = document.getElementById("musique-etat"); if (el) el.innerHTML = a.paused ? "&#9632; arr&ecirc;t&eacute;e" : "&#9835; en lecture"; };
+  a.addEventListener("play", etat); a.addEventListener("pause", etat);
+  window.musiqueLecture = function () { ecrire("musique", "on"); a.play().catch(function () {}); return false; };
+  window.musiqueStop = function () { ecrire("musique", "off"); a.pause(); return false; };
+  var demarre = function () { if (lire("musique", "on") !== "off" && a.paused) a.play().catch(function () {}); };
+  demarre();
+  ["click", "keydown", "touchstart"].forEach(function (ev) { document.addEventListener(ev, demarre, { once: true, capture: true }); });
+  setInterval(function () { if (!a.paused) ecrire("t", a.currentTime); }, 500);
+  addEventListener("pagehide", function () { ecrire("t", a.currentTime); });
+  etat();
+})();
+//-->
+</script>
 <center>
 <table width="760" border="0" cellspacing="0" cellpadding="0" bgcolor="#FFFFFF">
 <tr>
@@ -55,6 +82,14 @@ function survol(n, s) {
     <img src="images/imprimante-fdm-gris.gif" width="128" height="128" alt="Imprimante 3D en service"><br>
     <font class="vg blink" size="1" color="#000080">IMPRESSION EN COURS...</font>
     <br><br>
+    <table border="1" cellspacing="0" cellpadding="4" bgcolor="#FFFFFF" width="140"><tr><td align="center">
+      <font face="Arial, Helvetica" size="1"><b><font color="#CC0000">MUSIQUE DE FOND</font></b><br>
+      <a href="musique/fizelab.mid">fizelab.mid</a> (4 Ko)<br>
+      <span id="musique-etat">&#9835;</span><br>
+      <input type="button" value="&#9654; Lecture" onclick="return musiqueLecture()"> <input type="button" value="&#9632; Stop" onclick="return musiqueStop()">
+      </font>
+    </td></tr></table>
+    <br>
     <font face="Arial, Helvetica" size="1"><b><font color="#CC0000">SUIVRE L'ATELIER</font></b><br>
 <a href="https://www.instagram.com/3dprint_by_fize/" target="_blank">Instagram</a><br>
 <a href="https://www.tiktok.com/@3dprint.by.fize" target="_blank">TikTok</a>

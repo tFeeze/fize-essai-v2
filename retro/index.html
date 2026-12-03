@@ -32,9 +32,42 @@ function survol(n, s) {
 </script>
 </head>
 <body bgcolor="#000000" text="#FFFFFF" link="#FFFFFF" vlink="#C0C0C0" alink="#FFFF00">
+<bgsound src="musique/fizelab.mid" loop="infinite">
+<audio id="musique" src="musique/fizelab.mp3" loop preload="auto"></audio>
+<script language="JavaScript" type="text/javascript">
+<!--
+// Musique de fond : démarre toute seule si le navigateur l'accepte, sinon au premier clic ou à la
+// première touche. Elle reprend où elle en était d'une page à l'autre ; « Stop » est retenu.
+(function () {
+  var a = document.getElementById("musique");
+  if (!a || !a.play) return;
+  a.volume = 0.5;
+  var lire = function (k, d) { try { return (k === "t" ? sessionStorage : localStorage).getItem("fize98-" + k) || d; } catch (e) { return d; } };
+  var ecrire = function (k, v) { try { (k === "t" ? sessionStorage : localStorage).setItem("fize98-" + k, v); } catch (e) {} };
+  var t = parseFloat(lire("t", "0"));
+  a.addEventListener("loadedmetadata", function () { if (t && a.duration) a.currentTime = t % a.duration; });
+  var etat = function () { var el = document.getElementById("musique-etat"); if (el) el.innerHTML = a.paused ? "&#9632; arr&ecirc;t&eacute;e" : "&#9835; en lecture"; };
+  a.addEventListener("play", etat); a.addEventListener("pause", etat);
+  window.musiqueLecture = function () { ecrire("musique", "on"); a.play().catch(function () {}); return false; };
+  window.musiqueStop = function () { ecrire("musique", "off"); a.pause(); return false; };
+  var demarre = function () { if (lire("musique", "on") !== "off" && a.paused) a.play().catch(function () {}); };
+  demarre();
+  ["click", "keydown", "touchstart"].forEach(function (ev) { document.addEventListener(ev, demarre, { once: true, capture: true }); });
+  setInterval(function () { if (!a.paused) ecrire("t", a.currentTime); }, 500);
+  addEventListener("pagehide", function () { ecrire("t", a.currentTime); });
+  etat();
+})();
+//-->
+</script>
 <center>
 <br><br><br><br>
-<a href="accueil.html"><img src="images/logo-tournant.gif" width="400" height="212" border="0" alt="Fize LAB"></a>
+<table border="0" cellspacing="0" cellpadding="0"><tr>
+  <td valign="bottom" align="center"><img src="images/imprimante-fdm-noir.gif" width="128" height="128" alt="Imprimante 3D"><br><font class="vg" size="1" color="#C0C0C0">FILAMENT</font></td>
+  <td width="24">&nbsp;</td>
+  <td valign="middle"><a href="accueil.html"><img src="images/logo-tournant.gif" width="400" height="212" border="0" alt="Fize LAB"></a></td>
+  <td width="24">&nbsp;</td>
+  <td valign="bottom" align="center"><img src="images/imprimante-resine-noir.gif" width="112" height="144" alt="Imprimante r&eacute;sine"><br><font class="vg" size="1" color="#C0C0C0">RESINE</font></td>
+</tr></table>
 <br><br>
 <font class="vg" size="6">LABORATOIRE CREATIF</font><br>
 <font class="vg" size="3" color="#00FFFF">IMPRESSION 3D &nbsp;-&nbsp; PARIS 18E</font>
@@ -46,7 +79,8 @@ function survol(n, s) {
 <font class="vg blink" size="2" color="#FFFF00">&gt;&gt; CLIQUEZ POUR ENTRER &lt;&lt;</font>
 <br><br><br><br>
 <font face="Arial, Helvetica" size="1" color="#808080">Ce site est optimis&eacute; pour une r&eacute;solution de 800 x 600 en 256 couleurs.<br>
-Netscape Navigator 4 / Internet Explorer 5 recommand&eacute;s.<br><br>
+Netscape Navigator 4 / Internet Explorer 5 recommand&eacute;s.<br>
+&#9835; Ce site contient de la musique (<a href="musique/fizelab.mid">fizelab.mid</a>) &middot; <a href="#" onclick="return musiqueStop()">couper le son</a><br><br>
 &copy; 2026 Fize LAB - Paris 18e</font>
 </center>
 </body>
