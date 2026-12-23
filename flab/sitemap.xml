@@ -1,21 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://fizelab.com/</loc></url>
-  <url><loc>https://fizelab.com/about.html</loc></url>
-  <url><loc>https://fizelab.com/contact.html</loc></url>
-  <url><loc>https://fizelab.com/mentions-legales.html</loc></url>
-  <url><loc>https://fizelab.com/confidentialite.html</loc></url>
-  <url><loc>https://fizelab.com/cgv.html</loc></url>
-  <url><loc>https://fizelab.com/electronique.html</loc></url>
-  <url><loc>https://fizelab.com/faq.html</loc></url>
-  <url><loc>https://fizelab.com/buste.html</loc></url>
-  <url><loc>https://fizelab.com/disque-squeezie.html</loc></url>
-  <url><loc>https://fizelab.com/micro.html</loc></url>
-  <url><loc>https://fizelab.com/kit-rose.html</loc></url>
-  <url><loc>https://fizelab.com/garfield.html</loc></url>
-  <url><loc>https://fizelab.com/plaque-logo.html</loc></url>
-  <url><loc>https://fizelab.com/bijoux.html</loc></url>
-  <url><loc>https://fizelab.com/justice.html</loc></url>
-  <url><loc>https://fizelab.com/scooter.html</loc></url>
-  <url><loc>https://fizelab.com/guitare-chicha.html</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url><loc>https://fizelab.com/</loc><lastmod>2026-11-27</lastmod></url>
+  <url><loc>https://fizelab.com/about.html</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://fizelab.com/contact.html</loc><lastmod>2026-11-24</lastmod></url>
+  <url><loc>https://fizelab.com/mentions-legales.html</loc><lastmod>2026-11-20</lastmod></url>
+  <url><loc>https://fizelab.com/confidentialite.html</loc><lastmod>2026-11-20</lastmod></url>
+  <url><loc>https://fizelab.com/cgv.html</loc><lastmod>2026-11-23</lastmod></url>
+  <url><loc>https://fizelab.com/electronique.html</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://fizelab.com/faq.html</loc><lastmod>2026-11-23</lastmod></url>
+  <url><loc>https://fizelab.com/buste.html</loc><lastmod>2026-11-23</lastmod><image:image><image:loc>https://fizelab.com/img/buste-cover.webp</image:loc></image:image><image:image><image:loc>https://fizelab.com/img/buste-mastic.webp</image:loc></image:image><image:image><image:loc>https://fizelab.com/img/buste-bronze-face.webp</image:loc></image:image><image:image><image:loc>https://fizelab.com/img/buste-bronze-trois-quarts.webp</image:loc></image:image></url>
+  <url><loc>https://fizelab.com/disque-squeezie.html</loc><lastmod>2026-11-23</lastmod><image:image><image:loc>https://fizelab.com/img/disque-vitrine-cover.webp</image:loc></image:image><image:image><image:loc>https://fizelab.com/img/disque-pochoir.webp</image:loc></image:image><image:image><image:loc>https://fizelab.com/img/disque-cover.webp</image:loc></image:image></url>
+  <url><loc>https://fizelab.com/micro.html</loc><lastmod>2026-11-23</lastmod><image:image><image:loc>https://fizelab.com/img/micro-scene.webp</image:loc></image:image><image:image><image:loc>https://fizelab.com/img/micro-conception.webp</image:loc></image:image><image:image><image:loc>https://fizelab.com/img/micro-sertissage.webp</image:loc></image:image><image:image><image:loc>https://fizelab.com/img/micro-maquette.webp</image:loc></image:image><image:image><image:loc>https://fizelab.com/img/micro-lettrage.webp</image:loc></image:image><image:image><image:loc>https://fizelab.com/img/micro-rasante.webp</image:loc></image:image><image:image><image:loc>https://fizelab.com/img/micro-prototype.webp</image:loc></image:image></url>
+  <url><loc>https://fizelab.com/kit-rose.html</loc><lastmod>2026-11-23</lastmod><image:image><image:loc>https://fizelab.com/img/kit-rendu-groupe.webp</image:loc></image:image><image:image><image:loc>https://fizelab.com/img/kit-rendu-cochon.webp</image:loc></image:image><image:image><image:loc>https://fizelab.com/img/kit-rendu-maison.webp</image:loc></image:image><image:image><image:loc>https://fizelab.com/img/kit-rendu-pion.webp</image:loc></image:image><image:image><image:loc>https://fizelab.com/img/kit-rendu-de.webp</image:loc></image:image></url>
+  <url><loc>https://fizelab.com/garfield.html</loc><lastmod>2026-11-23</lastmod><image:image><image:loc>https://fizelab.com/img/garfield-cover.webp</image:loc></image:image><image:image><image:loc>https://fizelab.com/img/garfield-rouges.webp</image:loc></image:image><image:image><image:loc>https://fizelab.com/img/garfield-gros-plan.webp</image:loc></image:image></url>
+  <url><loc>https://fizelab.com/plaque-logo.html</loc><lastmod>2026-11-23</lastmod><image:image><image:loc>https://fizelab.com/img/plaque-cover.webp</image:loc></image:image><image:image><image:loc>https://fizelab.com/img/plaque-rendu-1.webp</image:loc></image:image><image:image><image:loc>https://fizelab.com/img/plaque-rendu-2.webp</image:loc></image:image></url>
+  <url><loc>https://fizelab.com/bijoux.html</loc><lastmod>2026-11-23</lastmod><image:image><image:loc>https://fizelab.com/img/bijoux-portrait.webp</image:loc></image:image><image:image><image:loc>https://fizelab.com/img/bijoux-defile.webp</image:loc></image:image><image:image><image:loc>https://fizelab.com/img/bijoux-studio.webp</image:loc></image:image></url>
+  <url><loc>https://fizelab.com/justice.html</loc><lastmod>2026-11-23</lastmod><image:image><image:loc>https://fizelab.com/img/justice-cover.webp</image:loc></image:image><image:image><image:loc>https://fizelab.com/img/justice-plateau.webp</image:loc></image:image><image:image><image:loc>https://fizelab.com/img/justice-brut.webp</image:loc></image:image><image:image><image:loc>https://fizelab.com/img/justice-apret.webp</image:loc></image:image><image:image><image:loc>https://fizelab.com/img/justice-dorure.webp</image:loc></image:image><image:image><image:loc>https://fizelab.com/img/justice-atelier.webp</image:loc></image:image><image:image><image:loc>https://fizelab.com/img/justice-situ.webp</image:loc></image:image></url>
+  <url><loc>https://fizelab.com/scooter.html</loc><lastmod>2026-11-23</lastmod></url>
+  <url><loc>https://fizelab.com/guitare-chicha.html</loc><lastmod>2026-11-23</lastmod><image:image><image:loc>https://fizelab.com/img/guitare-cover.webp</image:loc></image:image><image:image><image:loc>https://fizelab.com/img/guitare-avant.webp</image:loc></image:image><image:image><image:loc>https://fizelab.com/img/guitare-profil.webp</image:loc></image:image><image:image><image:loc>https://fizelab.com/img/guitare-arriere.webp</image:loc></image:image></url>
 </urlset>

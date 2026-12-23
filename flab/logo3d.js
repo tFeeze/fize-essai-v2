@@ -13,7 +13,7 @@ window.loadStep?.(0.8);   // le moteur 3D est chargé
 if (window.PIECES_V2) window.LOGO_MODELS = window.PIECES_V2;
 // V3 : sur téléphone, 4 pièces seulement (voir ci-dessous)
 if (window.LOGO_MODELS && matchMedia('(pointer: coarse)').matches && Math.min(innerWidth, innerHeight) < 700)
-{ // Tom, 23/11 : sur téléphone, 4 pièces — en haut le disque (Squeezie) et le micro, en bas Garfield et le buste bronze
+{ // : sur téléphone, 4 pièces — en haut le disque (Squeezie) et le micro, en bas Garfield et le buste bronze
   // (ordre = places : haut gauche, haut droite, bas gauche, bas droite ; Justice, cochon et plaque restent sur ordinateur)
   const L = window.LOGO_MODELS;
   window.LOGO_MODELS = ['disque-squeezie', 'micro', 'garfield', 'buste'].map(sl => L.find(m => m.slug === sl)).filter(Boolean);
@@ -21,7 +21,7 @@ if (window.LOGO_MODELS && matchMedia('(pointer: coarse)').matches && Math.min(in
 const CFG = Object.assign({ mode: 'fixed', stage: 0, frame: 0.42 }, window.LOGO_CONFIG);
 // Téléphone et tablette : le logo ne suit pas de souris et ne tourne pas, donc une image du logo
 // en chrome (fond et étoile transparents) remplace le rendu 3D : rien à calculer à chaque image.
-// Tom, 20/11 : sur téléphone, le logo reste à plat → deux images capturées du logo 3D (img/logo-tel.png : chrome ;
+// : sur téléphone, le logo reste à plat → deux images capturées du logo 3D (img/logo-tel.png : chrome ;
 // img/logo-tel-verre.png : état « verre » quand une photo de projet s'affiche). Les pièces en orbite restent en 3D.
 const TOUCH = matchMedia('(pointer: coarse)').matches;
 const FLAT = TOUCH && Math.min(innerWidth, innerHeight) < 700;
@@ -199,7 +199,7 @@ const fondPlate = (() => {
 })();
 function fondPlateMaj() {
   // pas sur l'accueil plein écran (le logo flotte sur la grille) ni pendant la transition (l'étoile doit rester un trou)
-  const on = false;   // retirée (Tom, 07/11) : le logo garde un fond transparent, même au-dessus du texte
+  const on = false;   // retirée : le logo garde un fond transparent, même au-dessus du texte
   if (on && !fondPlate.visible) {
     let c = getComputedStyle(document.body).backgroundColor.match(/[\d.]+/g);
     if (!c || c[3] === '0') c = getComputedStyle(document.documentElement).backgroundColor.match(/[\d.]+/g);   // body transparent : le fond est sur html
@@ -848,8 +848,10 @@ function cardFor(pr, p) {
   cardLabel.href = pr.slug + '.html';
   // logo du client (projects.json « client_logo », fichier dans src/img/) : affiché seulement s'il existe,
   // et seulement avec l'accord écrit du client (règle 9 de CLAUDE.md)
-  const cl = pr.client_logo ? `<img class="cl" src="img/${pr.client_logo}" alt="${pr.client_nom || ''}" onerror="this.remove()" onload="if(this.naturalWidth/this.naturalHeight<1.6)this.classList.add('carre')">` : '';
+  const cl = pr.client_logo ? `<img class="cl" src="img/${pr.client_logo}" alt="${pr.client_nom || ''}">` : '';
   cardLabel.innerHTML = `<div class="cl-row"><b>${pr.title}</b>${cl}</div><span>Voir le projet →</span>`;
+  const im = cardLabel.querySelector('.cl');            // écouteurs posés ici, pas dans le HTML : la politique de sécurité (CSP) refuse les on…="" en ligne
+  if (im) { im.addEventListener('error', () => im.remove()); im.addEventListener('load', () => { if (im.naturalWidth / im.naturalHeight < 1.6) im.classList.add('carre'); }); }
   cardLabel.classList.remove('on'); void cardLabel.offsetWidth; cardLabel.classList.add('on');   // relance l'animation
 }
 const _lab = new THREE.Vector3();
@@ -1049,7 +1051,7 @@ addEventListener('scroll', () => {
 // emplacements autour du logo, en fraction de la zone visible (x, y) — écran large puis écran en hauteur
 // profondeur de chaque pièce (unités du logo, qui mesure 1) : devant / derrière le logo, pour étager la scène
 const DEPTHS = [0.55, -0.9, 0.25, -0.45, 0.8, -1.3, -0.2, 0.4];
-// ordinateur — 4 pièces au-dessus du logo, 4 en dessous, réparties sur toute la largeur (Tom, 23/11) ; ordre de rendus.json :
+// ordinateur — 4 pièces au-dessus du logo, 4 en dessous, réparties sur toute la largeur ; ordre de rendus.json :
 // Justice, micro, plaque Eiffage, buste, bijoux, cochon (Le Motif), Garfield, disque (Squeezie)
 const SLOTS_WIDE = [[-0.72, 0.3], [0.66, 0.5], [-0.3, 0.66], [0.7, -0.4], [-0.4, -0.62], [0.22, 0.7], [-0.78, -0.42], [0.2, -0.66]];
 const SLOTS_TALL = [[-0.48, 0.6], [0.5, 0.58], [-0.46, -0.62], [0.46, -0.64], [0.02, -0.92]];   // + Garfield, en bas au centre   // V3 : téléphone, 4 pièces (2 au-dessus, 2 en dessous du logo)   // téléphone : 6 pièces (2 au-dessus, 2 de côté, 2 en dessous)
@@ -1336,7 +1338,7 @@ function tick() {
       p.mesh.rotation.x = p.tilt + Math.sin(t * 0.7 + p.phase) * 0.08 + gone * gone * 1.2 * Math.sign(p.spin);
       p.mesh.rotation.z = Math.sin(t * 0.55 + p.phase * 1.3) * 0.1 + gone * gone * 0.8 * p.spin;
     });
-    // Disque dur Squeezie : au survol, mini explosion (il a été fait pour sauter, Pyrofolies) — Tom, 24/11
+    // Disque dur Squeezie : au survol, mini explosion (il a été fait pour sauter, Pyrofolies)
     pieces.forEach(p => {
       if (p.slug !== 'disque-squeezie') return;
       const on = p === hovered;
